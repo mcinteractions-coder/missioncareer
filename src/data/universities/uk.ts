@@ -2,10 +2,10 @@ import type { CountryUnis } from "./types";
 export const UNIS: CountryUnis = {
   country: "UK",
   rows: [
-    ["uk-imperial", "Imperial College London", "London", "Public", 2, 51000, 7.0, 0, 600, "BMA", "F", ["CS", "AI", "DS", "ENG", "MECH", "ELEC", "BIO", "MED", "BUS", "MBA"], "https://www.imperial.ac.uk"],
+    ["uk-imperial", "Imperial College London", "London", "Public", 2, 61500, 7.0, 0, 600, "BMA", "F", ["CS", "AI", "DS", "ENG", "MECH", "ELEC", "BIO", "MED", "BUS", "MBA"], "https://www.imperial.ac.uk"],
     ["uk-oxford", "University of Oxford", "Oxford", "Public", 4, 49000, 7.5, 0, 650, "BMA", "F", ["CS", "AI", "ENG", "BIO", "MED", "LAW", "ECO", "BUS", "MBA"], "https://www.ox.ac.uk"],
     ["uk-cambridge", "University of Cambridge", "Cambridge", "Public", 6, 47500, 7.5, 0, 650, "BMA", "F", ["CS", "AI", "ENG", "BIO", "MED", "LAW", "ECO", "BUS", "MBA"], "https://www.cam.ac.uk"],
-    ["uk-ucl", "University College London", "London", "Public", 9, 43500, 7.0, 0, 0, "BM", "F", ["CS", "AI", "DS", "ENG", "MED", "LAW", "ARCH", "BUS"], "https://www.ucl.ac.uk"],
+    ["uk-ucl", "University College London", "London", "Public", 9, 63000, 7.0, 0, 0, "BM", "F", ["CS", "AI", "DS", "ENG", "MED", "LAW", "ARCH", "BUS"], "https://www.ucl.ac.uk"],
     ["uk-kings", "King's College London", "London", "Public", 31, 42000, 7.0, 0, 0, "BM", "F", ["CS", "AI", "DS", "BUS", "FIN", "LAW", "MED", "NUR"], "https://www.kcl.ac.uk"],
     ["uk-edinburgh", "The University of Edinburgh", "Edinburgh", "Public", 34, 42000, 6.5, 0, 600, "BMA", "F", ["CS", "AI", "DS", "ENG", "BUS", "MBA", "MED", "LAW"], "https://www.ed.ac.uk"],
     ["uk-manchester", "The University of Manchester", "Manchester", "Public", 35, 40000, 6.5, 0, 600, "BMA", "F", ["CS", "AI", "DS", "ENG", "BUS", "MBA", "MED", "LAW"], "https://www.manchester.ac.uk"],
