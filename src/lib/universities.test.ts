@@ -4,7 +4,7 @@ import { UNIVERSITIES, FINDER_COUNTRIES, searchUniversities, applyLinks, type Un
 const uni = (over: Partial<University>): University => ({
   id: "x", name: "Test University", country: "Germany", city: "Berlin", type: "Public",
   courses: ["Computer Science"], levels: ["Masters"], intakes: ["Fall"],
-  ieltsMin: 6.5, greMin: 0, gmatMin: 0, tuitionUSD: 10000, ranking: 100, website: "https://example.org",
+  ieltsMin: 6.5, greMin: 0, gmatMin: 0, tuitionUSD: 10000, ranking: 100, website: "https://example.org", directorySource: null,
   ...over,
 });
 
@@ -13,13 +13,23 @@ describe("university catalogue", () => {
     expect(FINDER_COUNTRIES).toHaveLength(30);
   });
 
-  it("has at least 500 universities", () => {
-    expect(UNIVERSITIES.length).toBeGreaterThanOrEqual(500);
+  it("has 1000 universities", () => {
+    expect(UNIVERSITIES).toHaveLength(1000);
   });
 
   it("has unique ids and https websites", () => {
     expect(new Set(UNIVERSITIES.map((u) => u.id)).size).toBe(UNIVERSITIES.length);
     for (const u of UNIVERSITIES) expect(u.website.startsWith("https://")).toBe(true);
+  });
+
+  it("preserves 515 detailed entries and identifies 485 directory-only additions", () => {
+    const additions = UNIVERSITIES.filter((u) => u.directorySource !== null);
+    expect(additions).toHaveLength(485);
+    expect(UNIVERSITIES.filter((u) => u.directorySource === null)).toHaveLength(515);
+    for (const u of additions) {
+      expect([u.tuitionUSD, u.ieltsMin, u.greMin, u.gmatMin, u.ranking]).toEqual([null, null, null, null, null]);
+      expect(u.courses).toEqual([]);
+    }
   });
 
   it("has no duplicate university names within a country", () => {
@@ -29,6 +39,16 @@ describe("university catalogue", () => {
 });
 
 describe("searchUniversities", () => {
+  it("does not treat unknown tuition as free tuition", () => {
+    expect(searchUniversities({ budget: "Very Low" }, [uni({ tuitionUSD: null })])).toEqual([]);
+  });
+
+  it("does not treat unknown IELTS as eligible or not required", () => {
+    const list = [uni({ ieltsMin: null })];
+    expect(searchUniversities({ ielts: "6.5" }, list)).toEqual([]);
+    expect(searchUniversities({ ielts: "Not Required" }, list)).toEqual([]);
+    expect(searchUniversities({}, list)).toHaveLength(1);
+  });
   it("hides universities whose IELTS minimum is above the student's score", () => {
     const list = [uni({ id: "a", ieltsMin: 7 }), uni({ id: "b", ieltsMin: 6 })];
     expect(searchUniversities({ ielts: "6.5" }, list).map((u) => u.id)).toEqual(["b"]);

@@ -66,7 +66,7 @@ export function ApplyDialog({ uni, onClose }: { uni: University | null; onClose:
           <>
             <DialogHeader>
               <DialogTitle>Apply to {uni.name}</DialogTitle>
-              <DialogDescription>{uni.city}, {uni.country} · Our counsellors will help you with documents, SOP and the official application.</DialogDescription>
+              <DialogDescription>{uni.city ? `${uni.city}, ` : ""}{uni.country} · Our counsellors will help you with documents, SOP and the official application.</DialogDescription>
             </DialogHeader>
             <div className="flex flex-wrap gap-2">
               {applyLinks(uni).map((l) => (
@@ -87,10 +87,12 @@ export function ApplyDialog({ uni, onClose }: { uni: University | null; onClose:
                 <input name="phone" required maxLength={20} type="tel" placeholder="Phone / WhatsApp *" aria-label="Phone" className={input} />
                 <input name="email" maxLength={200} type="email" placeholder="Email" aria-label="Email" className={input} />
                 <select name="level" required defaultValue={uni.levels[0] ?? ""} aria-label="Level" className={input}>
-                  {uni.levels.map((l) => <option key={l}>{l}</option>)}
+                  {uni.levels.length === 0 && <option value="">Preferred study level</option>}
+                  {(uni.levels.length ? uni.levels : ["Bachelors", "Masters", "MBA", "Diploma"]).map((l) => <option key={l}>{l}</option>)}
                 </select>
                 <select name="intake" defaultValue={uni.intakes[0] ?? ""} aria-label="Intake" className={input}>
-                  {uni.intakes.map((i) => <option key={i}>{i}</option>)}
+                  {uni.intakes.length === 0 && <option value="">Preferred intake (optional)</option>}
+                  {(uni.intakes.length ? uni.intakes : ["Fall", "Spring", "Summer"]).map((i) => <option key={i}>{i}</option>)}
                 </select>
                 <input name="course" required maxLength={120} placeholder="Course you want *" aria-label="Course" className={`${input} sm:col-span-2`} />
                 <input name="marks" maxLength={60} placeholder="Last marks / CGPA" aria-label="Marks" className={input} />

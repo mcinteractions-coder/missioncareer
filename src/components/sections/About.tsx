@@ -150,21 +150,21 @@ export function About() {
                           <div>
                             <p className="font-bold text-foreground">{u.name}</p>
                             <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                              <MapPin className="h-3 w-3" /> {u.city}, {u.country}
+                              <MapPin className="h-3 w-3" /> {u.city ? `${u.city}, ` : ""}{u.country}
                             </p>
                           </div>
                           <div className="flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary whitespace-nowrap">
-                            <Award className="h-3 w-3" /> {u.ranking ? `QS #${u.ranking}` : "Not QS-ranked"}
+                            <Award className="h-3 w-3" /> {u.ranking ? `QS #${u.ranking}` : "Rank not confirmed"}
                           </div>
                         </div>
                         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 text-xs">
                           <div className="flex items-center gap-1.5 text-muted-foreground min-w-0">
-                            <DollarSign className="h-3 w-3 shrink-0" /> <span className="truncate">{u.tuitionUSD > 0 ? `~$${u.tuitionUSD.toLocaleString()}/yr tuition` : "No tuition fee"}</span>
+                            <DollarSign className="h-3 w-3 shrink-0" /> <span>{u.tuitionUSD === null ? "Tuition: check official site" : u.tuitionUSD > 0 ? `~$${u.tuitionUSD.toLocaleString()}/yr tuition` : "No tuition fee"}</span>
                           </div>
                           <div className="flex items-center gap-1.5 text-muted-foreground min-w-0">
-                            <GraduationCap className="h-3 w-3 shrink-0" /> <span className="truncate">IELTS {u.ieltsMin || "N/R"}
-                            {u.greMin > 0 && ` · GRE ${u.greMin}`}
-                            {u.gmatMin > 0 && ` · GMAT ${u.gmatMin}`}</span>
+                            <GraduationCap className="h-3 w-3 shrink-0" /> <span>IELTS {u.ieltsMin === null ? "not confirmed" : u.ieltsMin || "N/R"}
+                            {u.greMin !== null && u.greMin > 0 && ` · GRE ${u.greMin}`}
+                            {u.gmatMin !== null && u.gmatMin > 0 && ` · GMAT ${u.gmatMin}`}</span>
                           </div>
                         </div>
                         <div className="mt-2 flex flex-wrap gap-1">
@@ -181,6 +181,7 @@ export function About() {
                             Official website <ExternalLink className="h-3 w-3" />
                           </a>
                         </div>
+                        {u.directorySource && <p className="mt-2 text-[11px] text-muted-foreground">Programme details not confirmed · <a href={u.directorySource} target="_blank" rel="noopener noreferrer" className="text-primary underline">Directory source</a></p>}
                         <button type="button" onClick={() => setApplyTo(u)} className="mt-3 w-full rounded-xl bg-primary py-2 text-xs font-semibold text-primary-foreground hover:opacity-90">
                           Apply now
                         </button>
@@ -198,7 +199,7 @@ export function About() {
                 )}
                 <ApplyDialog uni={applyTo} onClose={() => setApplyTo(null)} />
                 <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-                  Ranks are from the QS World University Rankings 2026. Fees and test scores are typical figures for international students and change every year, so please check the university website or ask our counsellors before applying.
+                  Available ranks refer to QS 2026. Fees and test scores are indicative and programme-specific. Directory-only entries have unconfirmed details and are excluded from filters for those details. Check the official university website or ask our counsellors before applying.
                 </p>
               </div>
             )}

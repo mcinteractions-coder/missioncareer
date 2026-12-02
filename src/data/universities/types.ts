@@ -40,8 +40,9 @@ export type CourseCode = keyof typeof COURSES;
 /**
  * [id, name, city, type, qsRank, tuitionUSD, ieltsMin, greMin, gmatMin, levels, intakes, courses, website]
  * - qsRank: QS World University Rankings 2026 position (lower end of a band, e.g. 601-650 -> 601); null when unranked or unsure.
- * - tuitionUSD: typical yearly international tuition in US dollars (0 for tuition-free public universities).
- * - ieltsMin / greMin / gmatMin: typical minimums; 0 means not normally required.
+ * - tuitionUSD: typical yearly international tuition in US dollars (0 for tuition-free; null for unknown).
+ * - ieltsMin / greMin / gmatMin: typical minimums; 0 means not normally required; null means unknown.
+ * - Empty levels, intakes and courses mean programme details are not yet confirmed.
  * - levels: letters from "BMAD" (B Bachelors, M Masters, A MBA, D Diploma / Certificate).
  * - intakes: letters from "FSU" (F Fall/Sept, S Spring/Jan-Feb, U Summer/May).
  * - website: official homepage (https).
@@ -50,16 +51,17 @@ export type UniRow = [
   id: string,
   name: string,
   city: string,
-  type: "Public" | "Private",
+  type: "Public" | "Private" | "Not confirmed",
   qsRank: number | null,
-  tuitionUSD: number,
-  ieltsMin: number,
-  greMin: number,
-  gmatMin: number,
+  tuitionUSD: number | null,
+  ieltsMin: number | null,
+  greMin: number | null,
+  gmatMin: number | null,
   levels: string,
   intakes: string,
   courses: CourseCode[],
   website: string,
+  directorySource?: string,
 ];
 
 export type CountryUnis = { country: string; rows: UniRow[] };

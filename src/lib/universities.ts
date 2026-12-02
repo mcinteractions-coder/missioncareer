@@ -9,16 +9,17 @@ export type University = {
   name: string;
   country: string;
   city: string;
-  type: "Public" | "Private";
+  type: "Public" | "Private" | "Not confirmed";
   courses: string[];
   levels: Level[];
   intakes: Intake[];
-  ieltsMin: number; // 0 = not required
-  greMin: number; // 0 = not required
-  gmatMin: number; // 0 = not required
-  tuitionUSD: number; // typical yearly international tuition (approx)
+  ieltsMin: number | null; // 0 = not required; null = unknown
+  greMin: number | null;
+  gmatMin: number | null;
+  tuitionUSD: number | null; // null = unknown, never tuition-free
   ranking: number | null; // QS World University Rankings 2026; null = not ranked
   website: string;
+  directorySource: string | null;
 };
 
 const LEVEL_CODES: Record<string, Level> = { B: "Bachelors", M: "Masters", A: "MBA", D: "Diploma" };
@@ -28,7 +29,7 @@ const decode = <T,>(codes: string, map: Record<string, T>): T[] =>
   [...codes].map((c) => map[c]).filter((v): v is T => v !== undefined);
 
 export const UNIVERSITIES: University[] = UNIVERSITY_COUNTRIES.flatMap(({ country, rows }) =>
-  rows.map(([id, name, city, type, qsRank, tuitionUSD, ieltsMin, greMin, gmatMin, levels, intakes, courses, website]) => ({
+  rows.map(([id, name, city, type, qsRank, tuitionUSD, ieltsMin, greMin, gmatMin, levels, intakes, courses, website, directorySource]) => ({
     id,
     name,
     country,
@@ -43,6 +44,7 @@ export const UNIVERSITIES: University[] = UNIVERSITY_COUNTRIES.flatMap(({ countr
     intakes: decode(intakes, INTAKE_CODES),
     courses: courses.map((c: CourseCode) => COURSES[c]),
     website,
+    directorySource: directorySource ?? null,
   })),
 );
 
@@ -87,10 +89,10 @@ export function searchUniversities(f: FinderFilters, list: University[] = UNIVER
       if (f.intake && !u.intakes.includes(f.intake as Intake)) return false;
       if (f.type && u.type !== f.type) return false;
       // Student's score must MEET OR EXCEED what the university requires.
-      if (ielts !== null && u.ieltsMin > 0 && ielts < u.ieltsMin) return false;
-      if (gre !== null && u.greMin > 0 && gre < u.greMin) return false;
-      if (gmat !== null && u.gmatMin > 0 && gmat < u.gmatMin) return false;
-      if (budget && (u.tuitionUSD < budget[0] || u.tuitionUSD > budget[1])) return false;
+      if (f.ielts && (u.ieltsMin === null || (f.ielts === "Not Required" ? u.ieltsMin !== 0 : ielts !== null && ielts < u.ieltsMin))) return false;
+      if (f.gre && (u.greMin === null || (f.gre === "Not Required" ? u.greMin !== 0 : gre !== null && gre < u.greMin))) return false;
+      if (f.gmat && (u.gmatMin === null || (f.gmat === "Not Required" ? u.gmatMin !== 0 : gmat !== null && gmat < u.gmatMin))) return false;
+      if (budget && (u.tuitionUSD === null || u.tuitionUSD < budget[0] || u.tuitionUSD > budget[1])) return false;
       return true;
     })
     .sort((a, b) => (a.ranking ?? Infinity) - (b.ranking ?? Infinity) || a.name.localeCompare(b.name));
@@ -113,6 +115,6 @@ export type ApplyLink = { label: string; url: string };
 export function applyLinks(u: University): ApplyLink[] {
   const links: ApplyLink[] = [{ label: "Apply on university site", url: u.website }];
   const portal = NATIONAL_PORTALS[u.country];
-  if (portal && portal.levels.some((l) => u.levels.includes(l))) links.push({ label: portal.label, url: portal.url });
+  if (portal && (u.levels.length === 0 || portal.levels.some((l) => u.levels.includes(l)))) links.push({ label: portal.label, url: portal.url });
   return links;
 }
