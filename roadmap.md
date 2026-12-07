@@ -1,4 +1,5 @@
 # Tasks
+- [x] Add 500 more sourced University Finder entries (1,500 total), preserve unconfirmed fields, and verify search, pagination and application forms.
 - [x] Expand University Finder to 1,000 sourced entries, preserve existing details, and verify search, pagination and application forms.
 - [x] Remove the Navratri theme (component, artwork, styles, homepage and shared wrapper hooks).
 - [x] Replace the university initials strip with 100 authentic university logos.

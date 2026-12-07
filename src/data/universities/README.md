@@ -1,10 +1,13 @@
 # University Finder catalogue
 
-The catalogue contains 1,000 entries across the existing 30 countries. The original 515 rows retain their existing programme figures. This expansion does not update the country-level Budget Calculator.
+The catalogue contains 1,500 entries across the existing 30 countries. The original 515 rows retain their existing programme figures. These expansions do not update the country-level Budget Calculator.
 
-## December 2026 expansion
+## December 2026 expansions
 
-485 additional names and websites were selected from the [Hipo university-domain directory](https://github.com/Hipo/university-domains-list), downloaded on 2 December 2026 from [its JSON catalogue](https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json). Additions: USA 180, Japan 130, China 90, UK 45, Canada 25, Germany 15.
+985 additional names and websites were selected from the [Hipo university-domain directory](https://github.com/Hipo/university-domains-list), downloaded on 2 December 2026 and refreshed on 7 December 2026 from [its JSON catalogue](https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json).
+
+- 2 December: USA 180, Japan 130, China 90, UK 45, Canada 25, Germany 15.
+- 7 December: USA 180, Japan 90, China 70, Germany 60, South Korea 50, Turkey 50.
 
 This community-maintained directory is not an accreditation register, admissions dataset, or confirmation that a university currently accepts international applications. Known closed/merged institutions and duplicate aliases were excluded during selection, but the entire set has not been independently verified against official registers. Homepage links are not programme-specific application links. Each addition retains a source link visible in the Finder.
 
@@ -24,5 +27,7 @@ These official pages were fetched during the expansion to check renamed institut
 - [Kindai University](https://www.kindai.ac.jp/)
 - [University of Greifswald](https://www.uni-greifswald.de/)
 - [FernUniversität in Hagen](https://www.fernuni-hagen.de/)
+- [Evangelische Hochschule Rheinland-Westfalen-Lippe](https://www.evh-bochum.de/)
+- [Hochschule Biberach](https://www.hochschule-biberach.de/)
 
 Maintain entries inside their country files. Do not substitute zero for missing fees/scores or add estimated programme details without explicit provenance.
