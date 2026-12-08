@@ -434,5 +434,16 @@ export const UNIS: CountryUnis = {
     ["directory-7dc8b0dc4d9d14", "North Carolina A&T State University", "", "Not confirmed", null, null, null, null, null, "", "", [], "https://www.ncat.edu/", "https://github.com/Hipo/university-domains-list"],
     ["directory-26b343d1b7034f", "North Carolina Central University", "", "Not confirmed", null, null, null, null, null, "", "", [], "https://www.nccu.edu/", "https://github.com/Hipo/university-domains-list"],
     ["directory-c2211bb9bcd379", "North Dakota State University", "", "Not confirmed", null, null, null, null, null, "", "", [], "https://www.ndsu.edu/", "https://github.com/Hipo/university-domains-list"],
+    // Official-site verified additions (2026-12-08): sourced from each university's official pages; unverified figures stay null.
+    ["us-northwest-missouri-state", "Northwest Missouri State University", "Maryville, Missouri", "Public", null, null, 5.5, null, null, "BM", "", [], "https://www.nwmissouri.edu"],
+    ["us-southeast-missouri-state", "Southeast Missouri State University", "Cape Girardeau, Missouri", "Public", null, null, null, null, null, "BM", "", [], "https://semo.edu"],
+    ["us-northeastern-state-oklahoma", "Northeastern State University", "Tahlequah, Oklahoma", "Public", null, null, 5.5, null, null, "BM", "FS", [], "https://www.nsuok.edu"],
+    ["us-southwestern-oklahoma-state", "Southwestern Oklahoma State University", "Weatherford, Oklahoma", "Public", null, null, 5.5, null, null, "BM", "", [], "https://www.swosu.edu"],
+    ["us-southern-arkansas", "Southern Arkansas University", "Magnolia, Arkansas", "Public", null, null, 5.5, null, null, "BMA", "", ["BUS", "DS", "ENG", "NUR", "EDU", "MBA"], "https://www.saumag.edu"],
+    ["us-henderson-state", "Henderson State University", "Arkadelphia, Arkansas", "Public", null, null, 5.0, null, null, "B", "FS", ["BUS", "FIN", "EDU"], "https://www.hsu.edu"],
+    ["us-winona-state", "Winona State University", "Winona, Minnesota", "Public", null, null, 5.5, null, null, "BM", "FS", [], "https://www.winona.edu"],
+    ["us-western-illinois", "Western Illinois University", "Macomb, Illinois", "Public", null, null, 6.0, null, null, "BM", "", [], "https://www.wiu.edu"],
+    ["us-slippery-rock", "Slippery Rock University", "Slippery Rock, Pennsylvania", "Public", null, null, null, null, null, "BM", "", [], "https://www.sru.edu"],
+    ["us-shippensburg", "Shippensburg University of Pennsylvania", "Shippensburg, Pennsylvania", "Public", null, null, null, null, null, "BM", "FS", ["EDU"], "https://www.ship.edu"],
   ],
 };

@@ -13,8 +13,8 @@ describe("university catalogue", () => {
     expect(FINDER_COUNTRIES).toHaveLength(30);
   });
 
-  it("has 1500 universities", () => {
-    expect(UNIVERSITIES).toHaveLength(1500);
+  it("has 1510 universities", () => {
+    expect(UNIVERSITIES).toHaveLength(1510);
   });
 
   it("has unique ids and https websites", () => {
@@ -22,10 +22,10 @@ describe("university catalogue", () => {
     for (const u of UNIVERSITIES) expect(u.website.startsWith("https://")).toBe(true);
   });
 
-  it("preserves 515 detailed entries and identifies 985 directory-only additions", () => {
+  it("preserves 525 detailed entries and identifies 985 directory-only additions", () => {
     const additions = UNIVERSITIES.filter((u) => u.directorySource !== null);
     expect(additions).toHaveLength(985);
-    expect(UNIVERSITIES.filter((u) => u.directorySource === null)).toHaveLength(515);
+    expect(UNIVERSITIES.filter((u) => u.directorySource === null)).toHaveLength(525);
     for (const u of additions) {
       expect([u.tuitionUSD, u.ieltsMin, u.greMin, u.gmatMin, u.ranking]).toEqual([null, null, null, null, null]);
       expect(u.courses).toEqual([]);
