@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Add officially verified, non-duplicate US universities to the Finder, preserve all existing rows, verify the additions, and report each added record.
 - [ ] Add sourced details to the 985 directory-only university entries, preserving null for anything unverified.
 - [ ] Show every catalogue university under its country guide with the Finder's details, search, pagination and application flow; verify desktop and mobile.
 - [x] Add 500 more sourced University Finder entries (1,500 total), preserve unconfirmed fields, and verify search, pagination and application forms.
