@@ -147,6 +147,11 @@ const UNIVERSITIES: Uni[] = [
   { name: "Lund University", country: "Sweden", domain: "lu.se", intake: "Aug 2026", deadline: "2026-01-15" },
 ];
 
+// Deadlines run until the end of the stated day (local time), not UTC midnight.
+function deadlineTime(date: string) {
+  return new Date(`${date}T23:59:59`).getTime();
+}
+
 const COUNTRIES = ["All", ...Array.from(new Set(UNIVERSITIES.map(u => u.country)))];
 
 function useCountdown(target: string) {
@@ -156,7 +161,7 @@ function useCountdown(target: string) {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
-  const diff = now === null ? 0 : new Date(target).getTime() - now;
+  const diff = now === null ? 0 : deadlineTime(target) - now;
   const expired = now !== null && diff <= 0;
   const d = Math.max(0, Math.floor(diff / 86400000));
   const h = Math.max(0, Math.floor((diff % 86400000) / 3600000));
@@ -238,7 +243,7 @@ function CountdownCard({ uni }: { uni: Uni }) {
         <span className="text-muted-foreground">
           Deadline:{" "}
           <span className="font-semibold text-foreground">
-            {new Date(uni.deadline).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}
+            {new Date(`${uni.deadline}T12:00:00`).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}
           </span>
         </span>
         <a
@@ -265,8 +270,8 @@ export function Deadlines() {
       const matchesQuery = u.name.toLowerCase().includes(query.toLowerCase());
       return matchesCountry && matchesQuery;
     }).sort((a, b) => {
-      const da = new Date(a.deadline).getTime() - now;
-      const db = new Date(b.deadline).getTime() - now;
+      const da = deadlineTime(a.deadline) - now;
+      const db = deadlineTime(b.deadline) - now;
       if (da < 0 && db >= 0) return 1;
       if (db < 0 && da >= 0) return -1;
       return da - db;
