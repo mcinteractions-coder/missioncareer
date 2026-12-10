@@ -1,5 +1,5 @@
 # Tasks
-- [ ] Replace Canada's expired homepage deadlines with officially confirmed Fall 2027 undergraduate dates, preserve the design and other countries, and verify the preview countdowns.
+- [x] Replace Canada's expired homepage deadlines with officially confirmed Fall 2027 undergraduate dates, preserve the design and other countries, and verify the preview countdowns.
 - [ ] Add officially verified, non-duplicate US universities to the Finder, preserve all existing rows, verify the additions, and report each added record.
 - [ ] Add sourced details to the 985 directory-only university entries, preserving null for anything unverified.
 - [ ] Show every catalogue university under its country guide with the Finder's details, search, pagination and application flow; verify desktop and mobile.
