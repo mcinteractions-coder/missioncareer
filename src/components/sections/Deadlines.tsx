@@ -1,15 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarClock, Search, Flame } from "lucide-react";
 
-type Uni = {
-  name: string;
-  country: string;
-  domain: string;
-  intake: string;
-  deadline: string; // ISO date
-};
+import { countdown, sortDeadlines, type AdmissionDeadline as Uni } from "@/lib/admission-deadlines";
+import { VERIFIED_2027_DEADLINES } from "@/lib/verified-2027-deadlines";
 
-// 100 top universities with real domains (used for Clearbit logos) and upcoming intake deadlines
+// Existing countries are preserved; verified 2027 entries carry scope and sources.
 const UNIVERSITIES: Uni[] = [
   // 🇺🇸 USA
   { name: "Princeton University", country: "USA", domain: "princeton.edu", intake: "Fall 2027", deadline: "2027-01-01" },
@@ -55,19 +50,8 @@ const UNIVERSITIES: Uni[] = [
   { name: "York University", country: "Canada", domain: "yorku.ca", intake: "Fall 2027", deadline: "2027-01-15" },
   { name: "Concordia University", country: "Canada", domain: "concordia.ca", intake: "Fall 2027", deadline: "2027-03-01" },
 
-  // 🇦🇺 Australia
-  { name: "University of Melbourne", country: "Australia", domain: "unimelb.edu.au", intake: "Feb 2026", deadline: "2025-12-15" },
-  { name: "ANU", country: "Australia", domain: "anu.edu.au", intake: "Feb 2026", deadline: "2025-12-15" },
-  { name: "University of Sydney", country: "Australia", domain: "sydney.edu.au", intake: "Feb 2026", deadline: "2026-01-15" },
-  { name: "UNSW Sydney", country: "Australia", domain: "unsw.edu.au", intake: "Feb 2026", deadline: "2026-01-31" },
-  { name: "University of Queensland", country: "Australia", domain: "uq.edu.au", intake: "Feb 2026", deadline: "2025-11-30" },
-  { name: "Monash University", country: "Australia", domain: "monash.edu", intake: "Feb 2026", deadline: "2025-12-15" },
-  { name: "University of Adelaide", country: "Australia", domain: "adelaide.edu.au", intake: "Feb 2026", deadline: "2025-12-15" },
-  { name: "UWA", country: "Australia", domain: "uwa.edu.au", intake: "Feb 2026", deadline: "2025-12-15" },
-  { name: "UTS Sydney", country: "Australia", domain: "uts.edu.au", intake: "Feb 2026", deadline: "2025-12-15" },
-  { name: "RMIT University", country: "Australia", domain: "rmit.edu.au", intake: "Feb 2026", deadline: "2025-12-31" },
-  { name: "Macquarie University", country: "Australia", domain: "mq.edu.au", intake: "Feb 2026", deadline: "2026-01-15" },
-  { name: "Deakin University", country: "Australia", domain: "deakin.edu.au", intake: "Mar 2026", deadline: "2026-02-01" },
+  // Australia — official 2027 sources checked 11 Dec 2026
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Australia"),
 
   // 🇩🇪 Germany
   { name: "TU Munich", country: "Germany", domain: "tum.de", intake: "Winter 2026", deadline: "2026-05-31" },
@@ -81,12 +65,8 @@ const UNIVERSITIES: Uni[] = [
   { name: "University of Stuttgart", country: "Germany", domain: "uni-stuttgart.de", intake: "Winter 2026", deadline: "2026-07-15" },
   { name: "KIT Karlsruhe", country: "Germany", domain: "kit.edu", intake: "Winter 2026", deadline: "2026-07-15" },
 
-  // 🇮🇪 Ireland
-  { name: "Trinity College Dublin", country: "Ireland", domain: "tcd.ie", intake: "Sept 2026", deadline: "2026-06-30" },
-  { name: "University College Dublin", country: "Ireland", domain: "ucd.ie", intake: "Sept 2026", deadline: "2026-07-31" },
-  { name: "University of Galway", country: "Ireland", domain: "universityofgalway.ie", intake: "Sept 2026", deadline: "2026-06-30" },
-  { name: "University College Cork", country: "Ireland", domain: "ucc.ie", intake: "Sept 2026", deadline: "2026-06-30" },
-  { name: "Dublin City University", country: "Ireland", domain: "dcu.ie", intake: "Sept 2026", deadline: "2026-07-31" },
+  // Ireland — official 2027 sources checked 11 Dec 2026
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Ireland"),
 
   // 🇫🇷 France
   { name: "Sorbonne University", country: "France", domain: "sorbonne-universite.fr", intake: "Sept 2026", deadline: "2026-04-30" },
@@ -101,10 +81,8 @@ const UNIVERSITIES: Uni[] = [
   { name: "Leiden University", country: "Netherlands", domain: "universiteitleiden.nl", intake: "Sept 2026", deadline: "2026-04-01" },
   { name: "Utrecht University", country: "Netherlands", domain: "uu.nl", intake: "Sept 2026", deadline: "2026-04-01" },
 
-  // 🇳🇿 New Zealand
-  { name: "University of Auckland", country: "New Zealand", domain: "auckland.ac.nz", intake: "Feb 2026", deadline: "2025-12-08" },
-  { name: "University of Otago", country: "New Zealand", domain: "otago.ac.nz", intake: "Feb 2026", deadline: "2025-12-10" },
-  { name: "Victoria University Wellington", country: "New Zealand", domain: "wgtn.ac.nz", intake: "Feb 2026", deadline: "2025-12-01" },
+  // New Zealand — official 2027 sources checked 11 Dec 2026
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "New Zealand"),
 
   // 🇸🇬 Singapore
   { name: "NUS Singapore", country: "Singapore", domain: "nus.edu.sg", intake: "Aug 2026", deadline: "2026-03-15" },
@@ -130,32 +108,10 @@ const UNIVERSITIES: Uni[] = [
   { name: "Lund University", country: "Sweden", domain: "lu.se", intake: "Aug 2026", deadline: "2026-01-15" },
 ];
 
-// Deadlines run until the end of the stated day (local time), not UTC midnight.
-function deadlineTime(date: string) {
-  return new Date(`${date}T23:59:59`).getTime();
-}
-
 const COUNTRIES = ["All", ...Array.from(new Set(UNIVERSITIES.map(u => u.country)))];
 
-function useCountdown(target: string) {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  const diff = now === null ? 0 : deadlineTime(target) - now;
-  const expired = now !== null && diff <= 0;
-  const d = Math.max(0, Math.floor(diff / 86400000));
-  const h = Math.max(0, Math.floor((diff % 86400000) / 3600000));
-  const m = Math.max(0, Math.floor((diff % 3600000) / 60000));
-  const s = Math.max(0, Math.floor((diff % 60000) / 1000));
-  return { d, h, m, s, expired, diff, ready: now !== null };
-}
-
-function CountdownCard({ uni }: { uni: Uni }) {
-  const { d, h, m, s, expired, diff } = useCountdown(uni.deadline);
-  const urgent = !expired && diff < 30 * 86400000; // < 30 days
+function CountdownCard({ uni, now }: { uni: Uni; now: number | null }) {
+  const { d, h, m, s, expired, urgent } = countdown(uni, now);
   const [imgError, setImgError] = useState(false);
   const initials = uni.name
     .replace(/University|of|College|The/gi, "")
@@ -222,7 +178,10 @@ function CountdownCard({ uni }: { uni: Uni }) {
         </div>
       )}
 
-      <div className="flex items-center justify-between text-xs">
+      {uni.scope && (
+        <p className="text-xs text-muted-foreground mb-3">{uni.scope}</p>
+      )}
+      <div className="flex flex-wrap gap-2 items-center justify-between text-xs">
         <span className="text-muted-foreground">
           Deadline:{" "}
           <span className="font-semibold text-foreground">
@@ -237,6 +196,14 @@ function CountdownCard({ uni }: { uni: Uni }) {
           Apply to {uni.name.split(" ").slice(0, 2).join(" ")} →
         </a>
       </div>
+      {uni.sourceUrl && (
+        <div className="mt-3 text-xs text-muted-foreground">
+          <a href={uni.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2">
+            Official deadline source
+          </a>
+          <p className="mt-1">{uni.timeNote}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -245,21 +212,21 @@ export function Deadlines() {
   const [country, setCountry] = useState("All");
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const filtered = useMemo(() => {
-    const now = Date.now();
-    return UNIVERSITIES.filter(u => {
+    const matches = UNIVERSITIES.filter(u => {
       const matchesCountry = country === "All" || u.country === country;
       const matchesQuery = u.name.toLowerCase().includes(query.toLowerCase());
       return matchesCountry && matchesQuery;
-    }).sort((a, b) => {
-      const da = deadlineTime(a.deadline) - now;
-      const db = deadlineTime(b.deadline) - now;
-      if (da < 0 && db >= 0) return 1;
-      if (db < 0 && da >= 0) return -1;
-      return da - db;
     });
-  }, [country, query]);
+    return now === null ? matches : sortDeadlines(matches, now);
+  }, [country, query, now]);
 
   const visible = showAll ? filtered : filtered.slice(0, 12);
 
@@ -311,7 +278,7 @@ export function Deadlines() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {visible.map((u) => (
-            <CountdownCard key={u.name} uni={u} />
+            <CountdownCard key={`${u.country}-${u.name}-${u.intake}-${u.deadline}-${u.scope ?? ""}`} uni={u} now={now} />
           ))}
         </div>
 
