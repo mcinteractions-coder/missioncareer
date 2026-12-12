@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { fetchPosts, type Post } from "@/lib/content-store";
+import { fetchPostById, type Post } from "@/lib/content-store";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { seoBySlugOrId } from "@/data/blog-seo";
@@ -65,9 +65,7 @@ function BlogPostPage() {
   const [post, setPost] = useState<Post | null | undefined>(undefined);
 
   useEffect(() => {
-    fetchPosts("blog").then((posts) => {
-      setPost(posts.find((p) => p.id === postId) ?? null);
-    });
+    fetchPostById(postId).then(setPost);
   }, [postId]);
 
   if (post === undefined) {

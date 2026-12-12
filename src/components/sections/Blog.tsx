@@ -1,13 +1,41 @@
 import { useEffect, useState } from "react";
 import { Newspaper } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { fetchPosts, type Post } from "@/lib/content-store";
+import { fetchPostImage, fetchPostPreviews, type Post } from "@/lib/content-store";
 import { seoBySlugOrId, slugForPost } from "@/data/blog-seo";
+
+function BlogCard({ post: p }: { post: Post }) {
+  const [image, setImage] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    fetchPostImage(p.id).then((src) => {
+      if (mounted) setImage(src);
+    });
+    return () => { mounted = false; };
+  }, [p.id]);
+
+  return (
+    <Link
+      to="/blog/$id"
+      params={{ id: slugForPost(p.id) }}
+      className="block bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-soft transition hover:-translate-y-1"
+    >
+      {image && <img src={image} alt={seoBySlugOrId(p.id)?.imageAlt ?? p.title} title={seoBySlugOrId(p.id)?.imageTitle} className="w-full h-40 md:h-48 object-cover" />}
+      <div className="p-5 md:p-6">
+        <p className="text-xs text-primary font-semibold mb-2">{new Date(p.created_at).toLocaleDateString()}</p>
+        <p className="font-bold text-base md:text-lg text-foreground line-clamp-2">{p.title}</p>
+        <p className="mt-2 text-sm text-muted-foreground line-clamp-4 whitespace-pre-wrap">{p.text}</p>
+        <p className="mt-3 text-sm font-semibold text-primary">Read about {p.title} →</p>
+      </div>
+    </Link>
+  );
+}
 
 export function Blog() {
   const [posts, setPosts] = useState<Post[]>([]);
   useEffect(() => {
-    fetchPosts("blog").then(setPosts);
+    fetchPostPreviews("blog").then(setPosts);
   }, []);
 
   return (
@@ -29,22 +57,7 @@ export function Blog() {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            {posts.map((p) => (
-              <Link
-                key={p.id}
-                to="/blog/$id"
-                params={{ id: slugForPost(p.id) }}
-                className="block bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-soft transition hover:-translate-y-1"
-              >
-                {p.image && <img src={p.image} alt={seoBySlugOrId(p.id)?.imageAlt ?? p.title} title={seoBySlugOrId(p.id)?.imageTitle} className="w-full h-40 md:h-48 object-cover" />}
-                <div className="p-5 md:p-6">
-                  <p className="text-xs text-primary font-semibold mb-2">{new Date(p.created_at).toLocaleDateString()}</p>
-                  <p className="font-bold text-base md:text-lg text-foreground line-clamp-2">{p.title}</p>
-                  <p className="mt-2 text-sm text-muted-foreground line-clamp-4 whitespace-pre-wrap">{p.text}</p>
-                  <p className="mt-3 text-sm font-semibold text-primary">Read about {p.title} →</p>
-                </div>
-              </Link>
-            ))}
+            {posts.map((p) => <BlogCard key={p.id} post={p} />)}
           </div>
         )}
       </div>

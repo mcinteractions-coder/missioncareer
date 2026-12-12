@@ -34,6 +34,42 @@ export async function fetchPosts(kind?: PostKind): Promise<Post[]> {
   return (data ?? []) as Post[];
 }
 
+// Large embedded images can exceed the data API's response limit when all blog
+// rows are selected together. Load lightweight cards first, then each image.
+const POST_PREVIEW_COLUMNS = "id,kind,title,text,active,created_at,university,course,destination,flag_code,prev_course,prev_college,gender,sort_order,rating";
+
+export async function fetchPostPreviews(kind: PostKind): Promise<Post[]> {
+  const { data, error } = await supabase
+    .from("posts")
+    .select(POST_PREVIEW_COLUMNS)
+    .eq("kind", kind)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  if (error) {
+    console.error("fetchPostPreviews", error);
+    return [];
+  }
+  return (data ?? []) as Post[];
+}
+
+export async function fetchPostImage(id: string): Promise<string | null> {
+  const { data, error } = await supabase.from("posts").select("image").eq("id", id).maybeSingle();
+  if (error) {
+    console.error("fetchPostImage", error);
+    return null;
+  }
+  return data?.image ?? null;
+}
+
+export async function fetchPostById(id: string): Promise<Post | null> {
+  const { data, error } = await supabase.from("posts").select("*").eq("id", id).maybeSingle();
+  if (error) {
+    console.error("fetchPostById", error);
+    return null;
+  }
+  return (data as Post | null) ?? null;
+}
+
 export async function fetchActiveFestival(): Promise<Post | null> {
   const { data, error } = await supabase
     .from("posts")
