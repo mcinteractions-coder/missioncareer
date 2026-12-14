@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { blogImageSrcSet } from "@/data/blog-images";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { fetchPostById, type Post } from "@/lib/content-store";
@@ -95,7 +96,7 @@ function BlogPostPage() {
         {seo && <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">{seo.category}</p>}
         <h1 className="text-4xl md:text-5xl font-extrabold mb-6">{seo?.h1 ?? post.title}</h1>
         {post.image && (
-          <img src={post.image} alt={seo?.imageAlt ?? post.title} title={seo?.imageTitle} className="w-full rounded-3xl shadow-card mb-8 object-cover max-h-[480px]" />
+          <img src={post.image} srcSet={blogImageSrcSet(post.id)} sizes="(min-width: 896px) 896px, 100vw" decoding="async" alt={seo?.imageAlt ?? post.title} title={seo?.imageTitle} className="w-full rounded-3xl shadow-card mb-8 object-cover max-h-[480px]" />
         )}
         <div className="prose prose-lg max-w-none text-foreground whitespace-pre-wrap leading-relaxed text-lg">
           {post.text}

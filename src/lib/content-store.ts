@@ -1,5 +1,6 @@
 // Supabase-backed content store. Images are stored as base64 data URLs in the `image` column.
 import { supabase } from "@/integrations/supabase/client";
+import { BLOG_IMAGE_VARIANTS } from "@/data/blog-images";
 
 export type PostKind = "blog" | "success" | "festival" | "review" | "admit";
 
@@ -53,6 +54,9 @@ export async function fetchPostPreviews(kind: PostKind): Promise<Post[]> {
 }
 
 export async function fetchPostImage(id: string): Promise<string | null> {
+  // Optimised CDN copies replace the multi-megabyte embedded originals.
+  const optimised = BLOG_IMAGE_VARIANTS[id];
+  if (optimised) return optimised.large;
   const { data, error } = await supabase.from("posts").select("image").eq("id", id).maybeSingle();
   if (error) {
     console.error("fetchPostImage", error);
@@ -62,12 +66,15 @@ export async function fetchPostImage(id: string): Promise<string | null> {
 }
 
 export async function fetchPostById(id: string): Promise<Post | null> {
-  const { data, error } = await supabase.from("posts").select("*").eq("id", id).maybeSingle();
+  const optimised = BLOG_IMAGE_VARIANTS[id];
+  const columns = optimised ? POST_PREVIEW_COLUMNS : "*";
+  const { data, error } = await supabase.from("posts").select(columns).eq("id", id).maybeSingle();
   if (error) {
     console.error("fetchPostById", error);
     return null;
   }
-  return (data as Post | null) ?? null;
+  const post = (data as Post | null) ?? null;
+  return post && optimised ? { ...post, image: optimised.large } : post;
 }
 
 export async function fetchActiveFestival(): Promise<Post | null> {
