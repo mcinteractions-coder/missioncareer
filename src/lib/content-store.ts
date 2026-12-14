@@ -25,7 +25,7 @@ export interface Post {
 
 
 export async function fetchPosts(kind?: PostKind): Promise<Post[]> {
-  let q = supabase.from("posts").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false });
+  let q = supabase.from("posts").select("*").eq("active", true).order("sort_order", { ascending: true }).order("created_at", { ascending: false });
   if (kind) q = q.eq("kind", kind);
   const { data, error } = await q;
   if (error) {
@@ -37,13 +37,14 @@ export async function fetchPosts(kind?: PostKind): Promise<Post[]> {
 
 // Large embedded images can exceed the data API's response limit when all blog
 // rows are selected together. Load lightweight cards first, then each image.
-const POST_PREVIEW_COLUMNS = "id,kind,title,text,active,created_at,university,course,destination,flag_code,prev_course,prev_college,gender,sort_order,rating";
+export const POST_PREVIEW_COLUMNS = "id,kind,title,text,active,created_at,university,course,destination,flag_code,prev_course,prev_college,gender,sort_order,rating";
 
 export async function fetchPostPreviews(kind: PostKind): Promise<Post[]> {
   const { data, error } = await supabase
     .from("posts")
     .select(POST_PREVIEW_COLUMNS)
     .eq("kind", kind)
+    .eq("active", true)
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
   if (error) {
@@ -56,8 +57,11 @@ export async function fetchPostPreviews(kind: PostKind): Promise<Post[]> {
 export async function fetchPostImage(id: string): Promise<string | null> {
   // Optimised CDN copies replace the multi-megabyte embedded originals.
   const optimised = BLOG_IMAGE_VARIANTS[id];
-  if (optimised) return optimised.large;
-  const { data, error } = await supabase.from("posts").select("image").eq("id", id).maybeSingle();
+  if (optimised) {
+    const { data, error } = await supabase.from("posts").select("id").eq("id", id).eq("active", true).maybeSingle();
+    return !error && data ? optimised.large : null;
+  }
+  const { data, error } = await supabase.from("posts").select("image").eq("id", id).eq("active", true).maybeSingle();
   if (error) {
     console.error("fetchPostImage", error);
     return null;
@@ -68,7 +72,7 @@ export async function fetchPostImage(id: string): Promise<string | null> {
 export async function fetchPostById(id: string): Promise<Post | null> {
   const optimised = BLOG_IMAGE_VARIANTS[id];
   const columns = optimised ? POST_PREVIEW_COLUMNS : "*";
-  const { data, error } = await supabase.from("posts").select(columns).eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("posts").select(columns).eq("id", id).eq("active", true).maybeSingle();
   if (error) {
     console.error("fetchPostById", error);
     return null;

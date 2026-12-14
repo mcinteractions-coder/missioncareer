@@ -1,4 +1,5 @@
 # Tasks
+- [x] Restrict public blog/story reads to published content; preserve protected admin reads and verify access, tests and build without publishing.
 - [x] Reproduce and repair the public blog section and article flow; verify posts open correctly without changing the design.
 - [x] Update Germany, Netherlands, France, Singapore, Hong Kong, Switzerland, Japan and Sweden with only officially confirmed 2027 deadlines, applicant scope and sources; test countdowns.
 - [x] Update only Australia, Ireland and New Zealand to official, upcoming 2027 deadlines with applicant-specific notes; remove expired/unverified entries and verify countdowns and preview.

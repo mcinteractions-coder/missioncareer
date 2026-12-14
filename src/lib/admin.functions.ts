@@ -2,13 +2,33 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
-const ADMIN_PIN = "125809";
-
 const pinSchema = z.object({ pin: z.string() });
 
-function checkPin(pin: string) {
-  if (pin !== ADMIN_PIN) throw new Error("Unauthorized");
-}
+export const adminVerifyAccess = createServerFn({ method: "POST" })
+  .inputValidator(pinSchema)
+  .handler(async ({ data }) => {
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
+    return { ok: true };
+  });
+
+export const adminListPosts = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ pin: z.string(), kind: z.enum(["blog", "success", "festival", "review", "admit"]) }))
+  .handler(async ({ data }) => {
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
+    const { POST_PREVIEW_COLUMNS } = await import("./content-store");
+    const { BLOG_IMAGE_VARIANTS } = await import("@/data/blog-images");
+    const { data: rows, error } = await supabaseAdmin.from("posts")
+      .select(POST_PREVIEW_COLUMNS).eq("kind", data.kind)
+      .order("sort_order", { ascending: true }).order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return Promise.all((rows ?? []).map(async (row) => {
+      const optimised = data.kind === "blog" ? BLOG_IMAGE_VARIANTS[row.id] : undefined;
+      if (optimised) return { ...row, image: optimised.large };
+      const { data: photo, error: imageError } = await supabaseAdmin.from("posts").select("image").eq("id", row.id).maybeSingle();
+      if (imageError) throw new Error(imageError.message);
+      return { ...row, image: photo?.image ?? null };
+    }));
+  });
 
 export const adminAddPost = createServerFn({ method: "POST" })
   .inputValidator(
@@ -30,7 +50,7 @@ export const adminAddPost = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { error, data: row } = await supabaseAdmin
       .from("posts")
       .insert({
@@ -57,7 +77,7 @@ export const adminAddPost = createServerFn({ method: "POST" })
 export const adminDeletePost = createServerFn({ method: "POST" })
   .inputValidator(z.object({ pin: z.string(), id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { error } = await supabaseAdmin.from("posts").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -84,7 +104,7 @@ export const adminUpdatePost = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { pin: _p, id, ...patch } = data;
     const clean: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(patch)) {
@@ -102,7 +122,7 @@ export const adminUpdatePost = createServerFn({ method: "POST" })
 export const adminSwapOrder = createServerFn({ method: "POST" })
   .inputValidator(z.object({ pin: z.string(), a: z.string().uuid(), b: z.string().uuid() }))
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { data: rows, error: e1 } = await supabaseAdmin
       .from("posts")
       .select("id, sort_order")
@@ -127,7 +147,7 @@ export const adminSwapOrder = createServerFn({ method: "POST" })
 export const adminListLeads = createServerFn({ method: "POST" })
   .inputValidator(pinSchema)
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { data: rows, error } = await supabaseAdmin
       .from("leads")
       .select("*")
@@ -140,7 +160,7 @@ export const adminListLeads = createServerFn({ method: "POST" })
 export const adminDeleteLead = createServerFn({ method: "POST" })
   .inputValidator(z.object({ pin: z.string(), id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { error } = await supabaseAdmin.from("leads").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -149,7 +169,7 @@ export const adminDeleteLead = createServerFn({ method: "POST" })
 export const adminListBookings = createServerFn({ method: "POST" })
   .inputValidator(pinSchema)
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { data: rows, error } = await supabaseAdmin
       .from("bookings")
       .select("*")
@@ -163,7 +183,7 @@ export const adminListBookings = createServerFn({ method: "POST" })
 export const adminDeleteBooking = createServerFn({ method: "POST" })
   .inputValidator(z.object({ pin: z.string(), id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { error } = await supabaseAdmin.from("bookings").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -174,7 +194,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
     z.object({ pin: z.string(), hours: z.number().int().min(1).max(720).default(24) }),
   )
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const sinceIso = new Date(Date.now() - data.hours * 3600 * 1000).toISOString();
     const liveSince = new Date(Date.now() - 3 * 60 * 1000).toISOString();
 
@@ -308,7 +328,7 @@ export const adminListSessions = createServerFn({ method: "POST" })
     z.object({ pin: z.string(), hours: z.number().int().min(1).max(720).default(24) }),
   )
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const sinceIso = new Date(Date.now() - data.hours * 3600 * 1000).toISOString();
 
     const [eventsRes, bookingsRes, leadsRes] = await Promise.all([
@@ -427,7 +447,7 @@ export const adminListSessions = createServerFn({ method: "POST" })
 export const adminSessionDetail = createServerFn({ method: "POST" })
   .inputValidator(z.object({ pin: z.string(), session_id: z.string().min(1).max(64) }))
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const [evtsRes, bookingRes, leadRes] = await Promise.all([
       supabaseAdmin
         .from("visitor_events")
@@ -666,7 +686,7 @@ export const adminAiInsights = createServerFn({ method: "POST" })
     z.object({ pin: z.string(), hours: z.number().int().min(1).max(720).default(24) }),
   )
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const sinceIso = new Date(Date.now() - data.hours * 3600 * 1000).toISOString();
 
     const [eventsRes, bookingsRes, leadsRes] = await Promise.all([
@@ -774,7 +794,7 @@ export const adminWhatsAppPopupStats = createServerFn({ method: "POST" })
     z.object({ pin: z.string(), hours: z.number().int().min(1).max(720).default(24) }),
   )
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const sinceIso = new Date(Date.now() - data.hours * 3600 * 1000).toISOString();
 
     const evtsRes = await supabaseAdmin
@@ -902,7 +922,7 @@ export const adminWhatsAppPopupStats = createServerFn({ method: "POST" })
 export const adminListDreamCards = createServerFn({ method: "POST" })
   .inputValidator(pinSchema)
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { data: rows, error } = await supabaseAdmin
       .from("dream_cards")
       .select("*")
@@ -915,7 +935,7 @@ export const adminListDreamCards = createServerFn({ method: "POST" })
 export const adminDeleteDreamCard = createServerFn({ method: "POST" })
   .inputValidator(z.object({ pin: z.string(), id: z.string().uuid() }))
   .handler(async ({ data }) => {
-    checkPin(data.pin);
+    (await import("./admin-auth.server")).checkAdminPin(data.pin);
     const { error } = await supabaseAdmin.from("dream_cards").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };

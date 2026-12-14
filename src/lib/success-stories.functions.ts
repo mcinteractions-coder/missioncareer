@@ -101,12 +101,14 @@ export const getSuccessStories = createServerFn({ method: "GET" }).handler(
         .from("posts")
         .select(COLUMNS)
         .eq("kind", "success")
+        .eq("active", true)
         .order("sort_order", { ascending: true })
         .order("created_at", { ascending: false }),
       client
         .from("posts")
         .select("title, university")
         .eq("kind", "admit")
+        .eq("active", true)
         .order("created_at", { ascending: false })
         .limit(12),
     ]);

@@ -34,12 +34,14 @@ import {
   Lightbulb,
   Presentation,
 } from "lucide-react";
-import { fetchPosts, fileToDataURL, type Post, type PostKind } from "@/lib/content-store";
+import { fileToDataURL, type Post, type PostKind } from "@/lib/content-store";
 import { supabase } from "@/integrations/supabase/client";
 import { Booking } from "@/components/sections/Booking";
 import { SeminarDeck } from "@/components/sections/SeminarDeck";
 import { CallerRewards } from "@/components/CallerRewards";
 import {
+  adminVerifyAccess,
+  adminListPosts,
   adminAddPost,
   adminDeletePost,
   adminUpdatePost,
@@ -72,28 +74,34 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-const ADMIN_PIN = "125809";
-
 function AdminPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState("");
   const [err, setErr] = useState("");
+  const verifyAccess = useServerFn(adminVerifyAccess);
 
   useEffect(() => {
-    if (sessionStorage.getItem("mc_admin") === "1") setUnlocked(true);
-  }, []);
+    const savedPin = sessionStorage.getItem("mc_admin_pin");
+    if (sessionStorage.getItem("mc_admin") === "1" && savedPin) {
+      verifyAccess({ data: { pin: savedPin } }).then(() => setUnlocked(true)).catch(() => {
+        sessionStorage.removeItem("mc_admin");
+        sessionStorage.removeItem("mc_admin_pin");
+      });
+    }
+  }, [verifyAccess]);
 
   if (!unlocked) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-hero px-4">
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            if (pin === ADMIN_PIN) {
+            try {
+              await verifyAccess({ data: { pin } });
               sessionStorage.setItem("mc_admin", "1");
               sessionStorage.setItem("mc_admin_pin", pin);
               setUnlocked(true);
-            } else setErr("Invalid PIN");
+            } catch { setErr("Invalid PIN"); }
           }}
           className="bg-card rounded-3xl shadow-card p-8 w-full max-w-sm text-center"
         >
@@ -104,6 +112,7 @@ function AdminPage() {
           <p className="text-sm text-muted-foreground mt-1">Enter PIN to continue</p>
           <input
             type="password"
+            aria-label="Admin PIN"
             inputMode="numeric"
             value={pin}
             onChange={(e) => {
@@ -306,14 +315,15 @@ function PostsPanel({ kind }: { kind: PostKind }) {
   const [posts, setPosts] = useState<Post[]>([]);
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<Post | null>(null);
+  const listFn = useServerFn(adminListPosts);
   const deleteFn = useServerFn(adminDeletePost);
   const updateFn = useServerFn(adminUpdatePost);
   const swapFn = useServerFn(adminSwapOrder);
   const pin = sessionStorage.getItem("mc_admin_pin") || "";
 
   const refresh = useCallback(() => {
-    fetchPosts(kind).then(setPosts);
-  }, [kind]);
+    listFn({ data: { pin, kind } }).then((rows) => setPosts(rows as Post[])).catch(() => setPosts([]));
+  }, [kind, listFn, pin]);
 
   useEffect(() => {
     refresh();

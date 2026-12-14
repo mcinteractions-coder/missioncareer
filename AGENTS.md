@@ -8,3 +8,6 @@
 - Represent unconfirmed university figures with null and programme fields with empty lists, retain directory provenance, and exclude unknown values from corresponding filters; why: missing data must never imply free tuition or admission eligibility.
 - Keep verified intake deadlines with official source URLs and applicant scope in src/lib/verified-2027-deadlines.ts, and countdown/sorting logic with nearby tests in src/lib/admission-deadlines.ts; why: explicit institution-local cutoffs and labelled fallback times prevent misleading universal dates or visitor-timezone expiry.
 - Serve optimised blog photos from CDN WebP variants listed in src/data/blog-images.ts (800w/1600w), overriding the embedded originals in content-store; why: the stored originals are ~3 MB each and made the blog crawl.
+
+- Public post readers require active=true; admin post readers use a server-verified credential and a privileged client, never public fetchers, so drafts remain private and editable.
+- All administrative PIN checks use admin-auth.server.ts and the ADMIN_PIN secret; never embed credentials in client code, so sign-in and actions share one security boundary.
