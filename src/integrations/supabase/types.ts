@@ -29,6 +29,7 @@ export type Database = {
           slot_time: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -69,6 +70,7 @@ export type Database = {
           student_phone: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           caller: string
           created_at?: string
@@ -97,6 +99,7 @@ export type Database = {
           role: string
           session_key: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -134,6 +137,7 @@ export type Database = {
           session_id: string | null
           study_level: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           country?: string | null
@@ -188,6 +192,7 @@ export type Database = {
           session_id: string | null
           study_level: string | null
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -231,6 +236,7 @@ export type Database = {
           title: string
           university: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           course?: string | null
@@ -286,6 +292,7 @@ export type Database = {
           timezone: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
