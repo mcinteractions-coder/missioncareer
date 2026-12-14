@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Recheck previously unconfirmed university admission dates; add only official 2027 confirmations, preserve existing dates/design and verify filters/countdowns.
 - [x] Restrict public blog/story reads to published content; preserve protected admin reads and verify access, tests and build without publishing.
 - [x] Reproduce and repair the public blog section and article flow; verify posts open correctly without changing the design.
 - [x] Update Germany, Netherlands, France, Singapore, Hong Kong, Switzerland, Japan and Sweden with only officially confirmed 2027 deadlines, applicant scope and sources; test countdowns.
