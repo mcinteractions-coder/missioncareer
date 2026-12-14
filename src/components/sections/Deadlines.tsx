@@ -54,58 +54,31 @@ const UNIVERSITIES: Uni[] = [
   ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Australia"),
 
   // 🇩🇪 Germany
-  { name: "TU Munich", country: "Germany", domain: "tum.de", intake: "Winter 2026", deadline: "2026-05-31" },
-  { name: "LMU Munich", country: "Germany", domain: "lmu.de", intake: "Winter 2026", deadline: "2026-07-15" },
-  { name: "Heidelberg University", country: "Germany", domain: "uni-heidelberg.de", intake: "Winter 2026", deadline: "2026-07-15" },
-  { name: "Humboldt University Berlin", country: "Germany", domain: "hu-berlin.de", intake: "Winter 2026", deadline: "2026-07-15" },
-  { name: "RWTH Aachen", country: "Germany", domain: "rwth-aachen.de", intake: "Winter 2026", deadline: "2026-03-01" },
-  { name: "TU Berlin", country: "Germany", domain: "tu-berlin.de", intake: "Winter 2026", deadline: "2026-07-15" },
-  { name: "University of Freiburg", country: "Germany", domain: "uni-freiburg.de", intake: "Winter 2026", deadline: "2026-07-15" },
-  { name: "University of Bonn", country: "Germany", domain: "uni-bonn.de", intake: "Winter 2026", deadline: "2026-07-15" },
-  { name: "University of Stuttgart", country: "Germany", domain: "uni-stuttgart.de", intake: "Winter 2026", deadline: "2026-07-15" },
-  { name: "KIT Karlsruhe", country: "Germany", domain: "kit.edu", intake: "Winter 2026", deadline: "2026-07-15" },
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Germany"),
 
   // Ireland — official 2027 sources checked 11 Dec 2026
   ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Ireland"),
 
   // 🇫🇷 France
-  { name: "Sorbonne University", country: "France", domain: "sorbonne-universite.fr", intake: "Sept 2026", deadline: "2026-04-30" },
-  { name: "Sciences Po", country: "France", domain: "sciencespo.fr", intake: "Sept 2026", deadline: "2026-01-04" },
-  { name: "HEC Paris", country: "France", domain: "hec.edu", intake: "Sept 2026", deadline: "2026-04-30" },
-  { name: "ESSEC Business School", country: "France", domain: "essec.edu", intake: "Sept 2026", deadline: "2026-04-30" },
-
-  // 🇳🇱 Netherlands
-  { name: "University of Amsterdam", country: "Netherlands", domain: "uva.nl", intake: "Sept 2026", deadline: "2026-04-01" },
-  { name: "TU Delft", country: "Netherlands", domain: "tudelft.nl", intake: "Sept 2026", deadline: "2026-04-01" },
-  { name: "Erasmus University Rotterdam", country: "Netherlands", domain: "eur.nl", intake: "Sept 2026", deadline: "2026-05-01" },
-  { name: "Leiden University", country: "Netherlands", domain: "universiteitleiden.nl", intake: "Sept 2026", deadline: "2026-04-01" },
-  { name: "Utrecht University", country: "Netherlands", domain: "uu.nl", intake: "Sept 2026", deadline: "2026-04-01" },
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "France"),
 
   // New Zealand — official 2027 sources checked 11 Dec 2026
   ...VERIFIED_2027_DEADLINES.filter(u => u.country === "New Zealand"),
 
   // 🇸🇬 Singapore
-  { name: "NUS Singapore", country: "Singapore", domain: "nus.edu.sg", intake: "Aug 2026", deadline: "2026-03-15" },
-  { name: "NTU Singapore", country: "Singapore", domain: "ntu.edu.sg", intake: "Aug 2026", deadline: "2026-03-19" },
-  { name: "SMU Singapore", country: "Singapore", domain: "smu.edu.sg", intake: "Aug 2026", deadline: "2026-03-19" },
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Singapore"),
 
   // 🇭🇰 Hong Kong
-  { name: "University of Hong Kong", country: "Hong Kong", domain: "hku.hk", intake: "Sept 2026", deadline: "2026-01-15" },
-  { name: "HKUST", country: "Hong Kong", domain: "ust.hk", intake: "Sept 2026", deadline: "2026-01-15" },
-  { name: "Chinese University Hong Kong", country: "Hong Kong", domain: "cuhk.edu.hk", intake: "Sept 2026", deadline: "2026-01-02" },
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Hong Kong"),
 
   // 🇨🇭 Switzerland
-  { name: "ETH Zurich", country: "Switzerland", domain: "ethz.ch", intake: "Sept 2026", deadline: "2025-12-15" },
-  { name: "EPFL", country: "Switzerland", domain: "epfl.ch", intake: "Sept 2026", deadline: "2025-12-15" },
-  { name: "University of Zurich", country: "Switzerland", domain: "uzh.ch", intake: "Sept 2026", deadline: "2026-04-30" },
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Switzerland"),
 
   // 🇯🇵 Japan
-  { name: "University of Tokyo", country: "Japan", domain: "u-tokyo.ac.jp", intake: "Sept 2026", deadline: "2026-01-31" },
-  { name: "Kyoto University", country: "Japan", domain: "kyoto-u.ac.jp", intake: "Sept 2026", deadline: "2026-02-15" },
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Japan"),
 
   // 🇸🇪 Sweden
-  { name: "KTH Royal Institute", country: "Sweden", domain: "kth.se", intake: "Aug 2026", deadline: "2026-01-15" },
-  { name: "Lund University", country: "Sweden", domain: "lu.se", intake: "Aug 2026", deadline: "2026-01-15" },
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Sweden"),
 ];
 
 const COUNTRIES = ["All", ...Array.from(new Set(UNIVERSITIES.map(u => u.country)))];

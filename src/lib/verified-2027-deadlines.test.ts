@@ -27,7 +27,7 @@ describe("Official 2027 deadlines for the requested countries", () => {
     expect(auckland[1]?.scope).toContain("Domestic");
   });
   it("excludes expired records and retains source links and applicant scope for every addition", () => {
-    expect(entries).toHaveLength(19);
+    expect(entries).toHaveLength(47);
     for (const entry of entries) {
       expect(deadlineTime(entry)).toBeGreaterThan(Date.parse("2026-12-11T08:51:00Z"));
       expect(entry.sourceUrl).toMatch(/^https:\/\//);
@@ -39,5 +39,20 @@ describe("Official 2027 deadlines for the requested countries", () => {
     const uts = entries.filter(e => e.name === "UTS Sydney");
     expect(uts).toHaveLength(3);
     expect(uts.every(e => e.scope?.startsWith("Domestic postgraduate"))).toBe(true);
+  });
+  it("keeps LMU's non-EU and EU summer 2027 deadlines separate", () => {
+    const lmu = entries.filter(e => e.name === "LMU Munich" && e.intake === "Summer 2027");
+    expect(lmu.map(e => e.deadline)).toEqual(["2027-01-15", "2027-03-31"]);
+    expect(lmu[0].scope).toContain("Non-EU");
+  });
+
+  it("does not show ETH's closed international master's deadline", () => {
+    const eth = entries.filter(e => e.name === "ETH Zurich");
+    expect(eth.every(e => e.deadline > "2026-12-14")).toBe(true);
+    expect(eth.find(e => e.intake.includes("Master"))?.closesAt).toBe("2027-04-30T11:59:00+02:00");
+  });
+
+  it("lists no Netherlands deadline because none was officially confirmed", () => {
+    expect(entries.some(e => e.country === "Netherlands")).toBe(false);
   });
 });
