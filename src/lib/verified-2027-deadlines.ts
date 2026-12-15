@@ -5,14 +5,14 @@ import type { AdmissionDeadline } from "./admission-deadlines";
 function entry(
   name: string, country: string, domain: string, intake: string,
   deadline: string, offset: string, zone: string, scope: string,
-  sourceUrl: string, officialTime?: string,
+  sourceUrl: string, officialTime?: string, timeNoteOverride?: string,
 ): AdmissionDeadline {
   return {
     name, country, domain, intake, deadline, scope, sourceUrl,
     closesAt: `${deadline}T${officialTime ?? "23:59:59"}${offset}`,
-    timeNote: officialTime
+    timeNote: timeNoteOverride ?? (officialTime
       ? `Closes ${officialTime.slice(0, 5)} ${zone} (published time).`
-      : `Closing time not published; countdown uses end of ${zone} day. Apply earlier.`,
+      : `Closing time not published; countdown uses end of ${zone} day. Apply earlier.`),
   };
 }
 
@@ -73,4 +73,38 @@ export const VERIFIED_2027_DEADLINES: AdmissionDeadline[] = [
   entry("KTH Royal Institute", "Sweden", "kth.se", "Aug 2027 · Master's", "2027-01-15", "+01:00", "Stockholm", "English-taught master's, standard first round; joint programmes may differ.", "https://www.kth.se/en/studies/master/admissions/how-to-apply-for-masters-studies-1.68487"),
   entry("KTH Royal Institute", "Sweden", "kth.se", "Aug 2027 · Bachelor", "2027-04-15", "+01:00", "Stockholm", "English-taught bachelor, second round, mainly for Swedish/EU/EEA/Swiss applicants (too late for most residence permits).", "https://www.kth.se/en/studies/bachelor/how-to-apply-for-bachelor-s-studies-1.450312"),
   entry("Lund University", "Sweden", "lu.se", "Aug 2027", "2027-01-15", "+01:00", "Lund", "English-taught bachelor and master's, standard international round.", "https://www.lunduniversity.lu.se/study/admission-degree-studies/applying-studies-when-apply/application-checklist"),
+
+  // Previously omitted universities: official pages rechecked 14 December 2026.
+  // Netherlands — programme-specific dates, not university-wide deadlines.
+  entry("University of Amsterdam", "Netherlands", "uva.nl", "Sept 2027 · PPLE Bachelor", "2027-02-01", "+01:00", "Amsterdam", "PPLE bachelor only; complete the full SIS application. Studielink registration alone is insufficient.", "https://pple.uva.nl/how-to-apply/planning"),
+  entry("University of Amsterdam", "Netherlands", "uva.nl", "Sept 2027 · Executive MBA Finance", "2027-06-01", "+02:00", "Amsterdam", "Executive MBA Finance, non-EU candidates. Candidates needing an MVV visa/residence permit should apply one month earlier, by 1 May 2027.", "https://abs.uva.nl/programmes/mba/mba-in-finance/application-and-admission"),
+  entry("University of Amsterdam", "Netherlands", "uva.nl", "Sept 2027 · Executive MBA Finance", "2027-08-13", "+02:00", "Amsterdam", "Executive MBA Finance, EU candidates only; the non-EU final deadline is 1 June 2027.", "https://abs.uva.nl/programmes/mba/mba-in-finance/application-and-admission"),
+  entry("Leiden University", "Netherlands", "universiteitleiden.nl", "Sept 2027 · Psychology Bachelor", "2027-01-15", "+01:00", "Leiden", "Psychology bachelor; complete Studielink by this cutoff, then finalise required documents in uSis by 31 January 2027.", "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/psychology/admission-and-application/application-deadlines"),
+  entry("Leiden University", "Netherlands", "universiteitleiden.nl", "Sept 2027 · Political Science IRO", "2027-01-15", "+01:00", "Leiden", "Political Science: International Relations and Organisations bachelor; complete Studielink by this cutoff and uSis requirements by 31 January 2027.", "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations/admission-and-application/application-deadline"),
+  entry("Utrecht University", "Netherlands", "uu.nl", "Fall 2027 · University College", "2027-02-01", "+01:00", "Utrecht", "University College Utrecht degree applicants, regular round. The 1 December 2026 scholarship early round has passed.", "https://www.uu.nl/en/organisation/university-college-utrecht/how-to-apply/degree-students/application-dates-and-deadlines"),
+  entry("TU Delft", "Netherlands", "tudelft.nl", "Sept 2027 · Computer Science Bachelor", "2027-01-15", "+01:00", "Delft", "Computer Science & Engineering bachelor, English and bilingual tracks; Matching & Selection (Numerus Fixus) programme.", "https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/computer-science-and-engineering/bachelor-of-computer-science-and-engineering/from-application-to-enrollment/selection-procedure"),
+
+  entry("Heidelberg University", "Germany", "uni-heidelberg.de", "Sept 2027 · M3EP Master's", "2027-01-15", "+01:00", "Heidelberg", "M3EP joint master's, non-EU/EEA/Swiss applicants. First year in Copenhagen; Heidelberg specialisation in year two.", "https://www.awi.uni-heidelberg.de/en/newsroom/applications-now-open-for-the-20272028-intake-of-the-m3ep-masters-programme"),
+  entry("Heidelberg University", "Germany", "uni-heidelberg.de", "Sept 2027 · M3EP Master's", "2027-03-01", "+01:00", "Heidelberg", "M3EP joint master's, EU/EEA/Swiss applicants; portal opens 16 January 2027. First year in Copenhagen; Heidelberg specialisation in year two.", "https://www.awi.uni-heidelberg.de/en/newsroom/applications-now-open-for-the-20272028-intake-of-the-m3ep-masters-programme"),
+
+  entry("EPFL", "Switzerland", "epfl.ch", "Aug 2027 · Executive MBA", "2026-12-31", "+01:00", "Lausanne", "Executive MBA, recruitment round 2. Early application is recommended because class size is limited.", "https://emba.epfl.ch/admission/"),
+  entry("EPFL", "Switzerland", "epfl.ch", "Aug 2027 · Executive MBA", "2027-03-31", "+02:00", "Lausanne", "Executive MBA, recruitment round 3. Early application is recommended because class size is limited.", "https://emba.epfl.ch/admission/"),
+  entry("EPFL", "Switzerland", "epfl.ch", "Aug 2027 · Executive MBA", "2027-05-31", "+02:00", "Lausanne", "Executive MBA, recruitment round 4; final-round admission is subject to availability.", "https://emba.epfl.ch/admission/"),
+
+  entry("HEC Paris", "France", "hec.edu", "Fall 2027 · Master's Round 3", "2027-02-17", "+01:00", "Paris", "Master programmes, Round 3 only. Other application rounds and programme-specific schedules differ.", "https://www.hec.edu/en/master-s-programs/meet-us/round-3-submit-your-application", "12:00:00"),
+  entry("HEC Paris", "France", "hec.edu", "Fall 2027 · PhD Round I", "2027-01-04", "+01:00", "Paris", "PhD Round I final deadline; the preferred 18 December 2026 submission date is earlier.", "https://www.hec.edu/en/phd-program/admissions", undefined, "Source says midnight without a timezone/day-boundary clarification; countdown uses end of Paris day. Apply earlier."),
+  entry("HEC Paris", "France", "hec.edu", "Fall 2027 · PhD Round II", "2027-04-20", "+02:00", "Paris", "PhD Round II; applications open 8 January 2027.", "https://www.hec.edu/en/phd-program/admissions", undefined, "Source says midnight without a timezone/day-boundary clarification; countdown uses end of Paris day. Apply earlier."),
+
+  entry("Singapore Management University", "Singapore", "smu.edu.sg", "Aug 2027 · Computing Master's", "2027-04-30", "+08:00", "Singapore", "Master of Science in Computing, Term 1 August 2027 only; January 2028 Term 2 has a separate schedule.", "https://computing.smu.edu.sg/mscomputing/online-application"),
+  entry("Singapore Management University", "Singapore", "smu.edu.sg", "Aug 2027 · Computing PhD", "2027-01-31", "+08:00", "Singapore", "Full-time Computing PhD, Term 1 August 2027 only; part-time study has a separate route.", "https://computing.smu.edu.sg/phd/online-application"),
+
+  entry("HKUST", "Hong Kong", "hkust.edu.hk", "Sept 2027 · Undergraduate", "2027-06-30", "+08:00", "Hong Kong", "Undergraduate international qualifications route; final closing date. Earlier rounds and programme requirements may differ.", "https://join.hkust.edu.hk/admissions/international-qualifications/application-procedures"),
+  entry("HKUST", "Hong Kong", "hkust.edu.hk", "Sept 2027 · Undergraduate", "2027-06-30", "+08:00", "Hong Kong", "Undergraduate post-secondary route. Local associate/higher diploma Computing/Engineering applicants were mainly considered in the closed early round.", "https://join.hkust.edu.hk/admissions/post-secondary/application-procedures"),
+
+  entry("Australian National University", "Australia", "anu.edu.au", "Semester 1 2027 · Social Research Methods", "2026-12-15", "+11:00", "Canberra", "Master of Social Research Methods, international applicants only; the domestic closing date is 13 February 2027.", "https://cass.anu.edu.au/degrees/master-social-research-methods"),
+  entry("Australian National University", "Australia", "anu.edu.au", "Semester 1 2027 · Social Research Methods", "2027-02-13", "+11:00", "Canberra", "Master of Social Research Methods, domestic applicants only; the international closing date is 15 December 2026.", "https://cass.anu.edu.au/degrees/master-social-research-methods"),
+  entry("Deakin University", "Australia", "deakin.edu.au", "Trimester 1 2027", "2026-12-18", "+11:00", "Melbourne", "International applicants in the Middle East and Latin America. Other regions have different closing dates.", "https://www.deakin.edu.au/international-students/choosing-your-degree/start-in-march"),
+  entry("Deakin University", "Australia", "deakin.edu.au", "Trimester 1 2027", "2027-01-15", "+11:00", "Melbourne", "International applicants in Thailand and Laos only; other regions have different closing dates.", "https://www.deakin.edu.au/international-students/choosing-your-degree/start-in-march"),
+  entry("Deakin University", "Australia", "deakin.edu.au", "Trimester 1 2027", "2027-01-22", "+11:00", "Melbourne", "Applicants in Brunei, Cambodia, China, Hong Kong, Indonesia, Japan, Malaysia, Pacific, Philippines, Singapore, South Korea, Taiwan, Timor-Leste and Vietnam. India is not listed for this date.", "https://www.deakin.edu.au/international-students/choosing-your-degree/start-in-march"),
+  entry("Deakin University", "Australia", "deakin.edu.au", "Trimester 1 2027", "2027-03-10", "+11:00", "Melbourne", "Australia onshore applicants only; offshore regional deadlines differ.", "https://www.deakin.edu.au/international-students/choosing-your-degree/start-in-march"),
 ];

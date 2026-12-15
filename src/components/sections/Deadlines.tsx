@@ -56,6 +56,9 @@ const UNIVERSITIES: Uni[] = [
   // 🇩🇪 Germany
   ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Germany"),
 
+  // Netherlands — official programme-specific 2027 sources checked 14 Dec 2026
+  ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Netherlands"),
+
   // Ireland — official 2027 sources checked 11 Dec 2026
   ...VERIFIED_2027_DEADLINES.filter(u => u.country === "Ireland"),
 
@@ -162,7 +165,7 @@ function CountdownCard({ uni, now }: { uni: Uni; now: number | null }) {
           </span>
         </span>
         <a
-          href="#booking"
+          href="#contact"
           aria-label={`Apply to ${uni.name}`}
           className="font-semibold text-primary hover:text-primary-glow transition-colors"
         >

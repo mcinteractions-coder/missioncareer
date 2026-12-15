@@ -483,7 +483,7 @@ export function Globe3D() {
 
                 <div className="mt-auto space-y-2">
                   <a
-                    href="#booking"
+                    href="#contact"
                     className="block w-full text-center px-4 py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold hover:opacity-90 transition"
                   >
                     Get Free Counselling →

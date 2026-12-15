@@ -462,7 +462,7 @@ export function WorldMap() {
               </div>
 
               <a
-                href="#booking"
+                href="#contact"
                 className="mt-6 inline-flex items-center justify-center w-full gap-2 rounded-full px-5 py-3 text-sm font-bold text-white shadow-lg hover:scale-[1.02] transition-all"
                 style={{ background: `linear-gradient(135deg, ${active.accent}, #6366f1)`, boxShadow: `0 12px 32px -8px ${active.accent}` }}
               >

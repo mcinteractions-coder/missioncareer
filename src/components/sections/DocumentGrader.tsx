@@ -280,7 +280,7 @@ export function DocumentGrader() {
                 ))}
               </ol>
               <Button asChild className="mt-5 bg-gradient-to-r from-primary to-purple-500" size="lg">
-                <a href="#booking">Get Expert Review from Mission Career →</a>
+                <a href="#contact">Get Expert Review from Mission Career →</a>
               </Button>
             </Card>
           </div>

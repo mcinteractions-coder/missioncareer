@@ -2,7 +2,7 @@
 
 ## Status
 
-Research checked directly against 16 official university pages. There are 25 upcoming applicant/programme-specific date records for 11 previously omitted universities. These dates have NOT been added to the app, and no new countdown/filter checks have run. The existing displayed intakes already say 2027; the work concerns previously unconfirmed/omitted institutions. Preserve all existing entries and design. Do not publish.
+Research checked directly against 16 official university pages. All 25 upcoming applicant/programme-specific date records for 11 previously omitted universities were added on 15 December 2026, with the Netherlands filter restored. Countdown, filter, source-link, desktop/mobile preview and contact-navigation checks passed; all 65 tests and the preview build passed. Existing entries and design were preserved. Nothing was published.
 
 ## Confirmed candidates
 
