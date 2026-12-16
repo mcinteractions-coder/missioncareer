@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MapPin, Phone, Mail, MessageCircle, Send, CheckCircle2 } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -7,6 +7,35 @@ export function Contact() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (window.location.hash !== "#contact" || typeof ResizeObserver === "undefined") return;
+    // Async homepage cards can change height after the router follows the hash.
+    // Keep this arrival anchored, but never fight a visitor's own interaction.
+    let frame = 0;
+    const align = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (window.location.hash === "#contact") {
+          document.getElementById("contact")?.scrollIntoView({ behavior: "instant", block: "start" });
+        }
+      });
+    };
+    const observer = new ResizeObserver(align);
+    const stop = () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+        window.removeEventListener(event, stop);
+      }
+    };
+    observer.observe(document.body);
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, stop, { passive: true });
+    }
+    align();
+    return stop;
+  }, []);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

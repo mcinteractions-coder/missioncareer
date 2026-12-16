@@ -11,3 +11,5 @@
 
 - Public post readers require active=true; admin post readers use a server-verified credential and a privileged client, never public fetchers, so drafts remain private and editable.
 - All administrative PIN checks use admin-auth.server.ts and the ADMIN_PIN secret; never embed credentials in client code, so sign-in and actions share one security boundary.
+- Keep removed public URLs as permanent file-route redirects to active sections; why: old bookmarks must not strand visitors or restore retired features.
+- Use the shared visitor-events pageview predicate for analytics totals, sessions and AI input; why: interactions and heartbeats must remain separate from page views.

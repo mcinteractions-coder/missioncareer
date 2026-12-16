@@ -14,12 +14,16 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BudgetCalculatorRouteImport } from './routes/budget-calculator'
 import { Route as CompareCountriesRouteImport } from './routes/compare-countries'
 import { Route as CountryQuizRouteImport } from './routes/country-quiz'
+import { Route as DiwaliGamesRouteImport } from './routes/diwali-games'
 import { Route as LoanCalculatorRouteImport } from './routes/loan-calculator'
 import { Route as MbaMasterOfBusinessAdministrationRouteImport } from './routes/mba-master-of-business-administration'
 import { Route as Post2RouteImport } from './routes/post-2'
 import { Route as SatScholasticAssessmentTestRouteImport } from './routes/sat-scholastic-assessment-test'
+import { Route as StepsToStudyAbroadRouteImport } from './routes/steps-to-study-abroad'
 import { Route as StudyAbroadServicesRouteImport } from './routes/study-abroad-services'
+import { Route as StudyCourseRouteImport } from './routes/study-course'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
+import { Route as WhyStudyAbroadRouteImport } from './routes/why-study-abroad'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiTrackRouteImport } from './routes/api/track'
 import { Route as BlogIdRouteImport } from './routes/blog.$id'
@@ -50,6 +54,11 @@ const CountryQuizRoute = CountryQuizRouteImport.update({
   path: '/country-quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiwaliGamesRoute = DiwaliGamesRouteImport.update({
+  id: '/diwali-games',
+  path: '/diwali-games',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoanCalculatorRoute = LoanCalculatorRouteImport.update({
   id: '/loan-calculator',
   path: '/loan-calculator',
@@ -72,14 +81,29 @@ const SatScholasticAssessmentTestRoute =
     path: '/sat-scholastic-assessment-test',
     getParentRoute: () => rootRouteImport,
   } as any)
+const StepsToStudyAbroadRoute = StepsToStudyAbroadRouteImport.update({
+  id: '/steps-to-study-abroad',
+  path: '/steps-to-study-abroad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudyAbroadServicesRoute = StudyAbroadServicesRouteImport.update({
   id: '/study-abroad-services',
   path: '/study-abroad-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyCourseRoute = StudyCourseRouteImport.update({
+  id: '/study-course',
+  path: '/study-course',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuccessStoriesRoute = SuccessStoriesRouteImport.update({
   id: '/success-stories',
   path: '/success-stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyStudyAbroadRoute = WhyStudyAbroadRouteImport.update({
+  id: '/why-study-abroad',
+  path: '/why-study-abroad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -109,12 +133,16 @@ export interface FileRoutesByFullPath {
   '/budget-calculator': typeof BudgetCalculatorRoute
   '/compare-countries': typeof CompareCountriesRoute
   '/country-quiz': typeof CountryQuizRoute
+  '/diwali-games': typeof DiwaliGamesRoute
   '/loan-calculator': typeof LoanCalculatorRoute
   '/mba-master-of-business-administration': typeof MbaMasterOfBusinessAdministrationRoute
   '/post-2': typeof Post2Route
   '/sat-scholastic-assessment-test': typeof SatScholasticAssessmentTestRoute
+  '/steps-to-study-abroad': typeof StepsToStudyAbroadRoute
   '/study-abroad-services': typeof StudyAbroadServicesRoute
+  '/study-course': typeof StudyCourseRoute
   '/success-stories': typeof SuccessStoriesRoute
+  '/why-study-abroad': typeof WhyStudyAbroadRoute
   '/api/chat': typeof ApiChatRoute
   '/api/track': typeof ApiTrackRoute
   '/blog/$id': typeof BlogIdRoute
@@ -126,12 +154,16 @@ export interface FileRoutesByTo {
   '/budget-calculator': typeof BudgetCalculatorRoute
   '/compare-countries': typeof CompareCountriesRoute
   '/country-quiz': typeof CountryQuizRoute
+  '/diwali-games': typeof DiwaliGamesRoute
   '/loan-calculator': typeof LoanCalculatorRoute
   '/mba-master-of-business-administration': typeof MbaMasterOfBusinessAdministrationRoute
   '/post-2': typeof Post2Route
   '/sat-scholastic-assessment-test': typeof SatScholasticAssessmentTestRoute
+  '/steps-to-study-abroad': typeof StepsToStudyAbroadRoute
   '/study-abroad-services': typeof StudyAbroadServicesRoute
+  '/study-course': typeof StudyCourseRoute
   '/success-stories': typeof SuccessStoriesRoute
+  '/why-study-abroad': typeof WhyStudyAbroadRoute
   '/api/chat': typeof ApiChatRoute
   '/api/track': typeof ApiTrackRoute
   '/blog/$id': typeof BlogIdRoute
@@ -144,12 +176,16 @@ export interface FileRoutesById {
   '/budget-calculator': typeof BudgetCalculatorRoute
   '/compare-countries': typeof CompareCountriesRoute
   '/country-quiz': typeof CountryQuizRoute
+  '/diwali-games': typeof DiwaliGamesRoute
   '/loan-calculator': typeof LoanCalculatorRoute
   '/mba-master-of-business-administration': typeof MbaMasterOfBusinessAdministrationRoute
   '/post-2': typeof Post2Route
   '/sat-scholastic-assessment-test': typeof SatScholasticAssessmentTestRoute
+  '/steps-to-study-abroad': typeof StepsToStudyAbroadRoute
   '/study-abroad-services': typeof StudyAbroadServicesRoute
+  '/study-course': typeof StudyCourseRoute
   '/success-stories': typeof SuccessStoriesRoute
+  '/why-study-abroad': typeof WhyStudyAbroadRoute
   '/api/chat': typeof ApiChatRoute
   '/api/track': typeof ApiTrackRoute
   '/blog/$id': typeof BlogIdRoute
@@ -163,12 +199,16 @@ export interface FileRouteTypes {
     | '/budget-calculator'
     | '/compare-countries'
     | '/country-quiz'
+    | '/diwali-games'
     | '/loan-calculator'
     | '/mba-master-of-business-administration'
     | '/post-2'
     | '/sat-scholastic-assessment-test'
+    | '/steps-to-study-abroad'
     | '/study-abroad-services'
+    | '/study-course'
     | '/success-stories'
+    | '/why-study-abroad'
     | '/api/chat'
     | '/api/track'
     | '/blog/$id'
@@ -180,12 +220,16 @@ export interface FileRouteTypes {
     | '/budget-calculator'
     | '/compare-countries'
     | '/country-quiz'
+    | '/diwali-games'
     | '/loan-calculator'
     | '/mba-master-of-business-administration'
     | '/post-2'
     | '/sat-scholastic-assessment-test'
+    | '/steps-to-study-abroad'
     | '/study-abroad-services'
+    | '/study-course'
     | '/success-stories'
+    | '/why-study-abroad'
     | '/api/chat'
     | '/api/track'
     | '/blog/$id'
@@ -197,12 +241,16 @@ export interface FileRouteTypes {
     | '/budget-calculator'
     | '/compare-countries'
     | '/country-quiz'
+    | '/diwali-games'
     | '/loan-calculator'
     | '/mba-master-of-business-administration'
     | '/post-2'
     | '/sat-scholastic-assessment-test'
+    | '/steps-to-study-abroad'
     | '/study-abroad-services'
+    | '/study-course'
     | '/success-stories'
+    | '/why-study-abroad'
     | '/api/chat'
     | '/api/track'
     | '/blog/$id'
@@ -215,12 +263,16 @@ export interface RootRouteChildren {
   BudgetCalculatorRoute: typeof BudgetCalculatorRoute
   CompareCountriesRoute: typeof CompareCountriesRoute
   CountryQuizRoute: typeof CountryQuizRoute
+  DiwaliGamesRoute: typeof DiwaliGamesRoute
   LoanCalculatorRoute: typeof LoanCalculatorRoute
   MbaMasterOfBusinessAdministrationRoute: typeof MbaMasterOfBusinessAdministrationRoute
   Post2Route: typeof Post2Route
   SatScholasticAssessmentTestRoute: typeof SatScholasticAssessmentTestRoute
+  StepsToStudyAbroadRoute: typeof StepsToStudyAbroadRoute
   StudyAbroadServicesRoute: typeof StudyAbroadServicesRoute
+  StudyCourseRoute: typeof StudyCourseRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
+  WhyStudyAbroadRoute: typeof WhyStudyAbroadRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiTrackRoute: typeof ApiTrackRoute
   BlogIdRoute: typeof BlogIdRoute
@@ -264,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountryQuizRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diwali-games': {
+      id: '/diwali-games'
+      path: '/diwali-games'
+      fullPath: '/diwali-games'
+      preLoaderRoute: typeof DiwaliGamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/loan-calculator': {
       id: '/loan-calculator'
       path: '/loan-calculator'
@@ -292,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SatScholasticAssessmentTestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/steps-to-study-abroad': {
+      id: '/steps-to-study-abroad'
+      path: '/steps-to-study-abroad'
+      fullPath: '/steps-to-study-abroad'
+      preLoaderRoute: typeof StepsToStudyAbroadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study-abroad-services': {
       id: '/study-abroad-services'
       path: '/study-abroad-services'
@@ -299,11 +365,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudyAbroadServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study-course': {
+      id: '/study-course'
+      path: '/study-course'
+      fullPath: '/study-course'
+      preLoaderRoute: typeof StudyCourseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/success-stories': {
       id: '/success-stories'
       path: '/success-stories'
       fullPath: '/success-stories'
       preLoaderRoute: typeof SuccessStoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-study-abroad': {
+      id: '/why-study-abroad'
+      path: '/why-study-abroad'
+      fullPath: '/why-study-abroad'
+      preLoaderRoute: typeof WhyStudyAbroadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -343,13 +423,17 @@ const rootRouteChildren: RootRouteChildren = {
   BudgetCalculatorRoute: BudgetCalculatorRoute,
   CompareCountriesRoute: CompareCountriesRoute,
   CountryQuizRoute: CountryQuizRoute,
+  DiwaliGamesRoute: DiwaliGamesRoute,
   LoanCalculatorRoute: LoanCalculatorRoute,
   MbaMasterOfBusinessAdministrationRoute:
     MbaMasterOfBusinessAdministrationRoute,
   Post2Route: Post2Route,
   SatScholasticAssessmentTestRoute: SatScholasticAssessmentTestRoute,
+  StepsToStudyAbroadRoute: StepsToStudyAbroadRoute,
   StudyAbroadServicesRoute: StudyAbroadServicesRoute,
+  StudyCourseRoute: StudyCourseRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
+  WhyStudyAbroadRoute: WhyStudyAbroadRoute,
   ApiChatRoute: ApiChatRoute,
   ApiTrackRoute: ApiTrackRoute,
   BlogIdRoute: BlogIdRoute,

@@ -31,7 +31,7 @@ export function IntroSplash() {
     setTimeout(() => {
       setShow(false);
       document.body.style.overflow = "";
-      const el = document.getElementById("booking");
+      const el = document.getElementById("contact");
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }, 700);
   };

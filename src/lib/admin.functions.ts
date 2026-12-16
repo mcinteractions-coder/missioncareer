@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
+import { isPageview } from "./visitor-events";
+
 const pinSchema = z.object({ pin: z.string() });
 
 export const adminVerifyAccess = createServerFn({ method: "POST" })
@@ -209,7 +211,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
         .limit(2000),
       supabaseAdmin
         .from("visitor_events")
-        .select("session_id, path, country, city, device, created_at")
+        .select("session_id, path, country, city, device, event_type, created_at")
         .gte("created_at", liveSince)
         .order("created_at", { ascending: false })
         .limit(500),
@@ -243,7 +245,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
     const byReferrer: Record<string, number> = {};
     const byHour: Record<string, number> = {};
     for (const e of events) {
-      if (e.event_type !== "heartbeat") {
+      if (isPageview(e)) {
         sessions.add(e.session_id);
         const c = e.country || "Unknown";
         byCountry[c] = (byCountry[c] || 0) + 1;
@@ -273,7 +275,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
 
     return {
       totals: {
-        pageviews: events.filter((e) => e.event_type !== "heartbeat").length,
+        pageviews: events.filter((e) => isPageview(e)).length,
         uniqueSessions: visitors,
         liveVisitors: liveSessions.size,
         bookings: totalBookings,
@@ -305,7 +307,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
           city: latest.city,
           device: latest.device,
           last_seen: latest.created_at,
-          pages: rows.length,
+          pages: rows.filter(isPageview).length,
         };
       }),
       recentEvents: events.slice(0, 100),
@@ -382,7 +384,7 @@ export const adminListSessions = createServerFn({ method: "POST" })
       const sorted = [...evts].sort((a, b) => a.created_at.localeCompare(b.created_at));
       const first = sorted[0];
       const last = sorted[sorted.length - 1];
-      const pv = sorted.filter((e) => e.event_type !== "heartbeat");
+      const pv = sorted.filter((e) => isPageview(e));
       const uniquePaths = new Set(pv.map((e) => e.path));
       const durationSec = Math.max(
         0,
@@ -429,7 +431,7 @@ export const adminListSessions = createServerFn({ method: "POST" })
         region: first.region,
         device: first.device,
         referrer: ref,
-        entry_path: sorted.find((e) => e.event_type !== "heartbeat")?.path ?? first.path,
+        entry_path: sorted.find((e) => isPageview(e))?.path ?? first.path,
         identity,
         converted: !!identity,
       };
@@ -466,7 +468,7 @@ export const adminSessionDetail = createServerFn({ method: "POST" })
 
     // Build AI-friendly journey timeline (pageviews only)
     const pv = events.filter(
-      (e) => e.event_type !== "heartbeat" && e.event_type !== "engagement_batch",
+      (e) => isPageview(e),
     );
     const journey = pv.map((e) => {
       const t = new Date(e.created_at).toLocaleTimeString("en-IN", {
@@ -721,7 +723,7 @@ export const adminAiInsights = createServerFn({ method: "POST" })
     const byDevice: Record<string, number> = {};
     const byReferrer: Record<string, number> = {};
     for (const e of events) {
-      if (e.event_type !== "heartbeat") {
+      if (isPageview(e)) {
         sessions.add(e.session_id);
         byPath[e.path] = (byPath[e.path] || 0) + 1;
         byCountry[e.country || "Unknown"] = (byCountry[e.country || "Unknown"] || 0) + 1;

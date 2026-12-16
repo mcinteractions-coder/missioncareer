@@ -196,7 +196,7 @@ function CountryPage() {
             <div className="grid sm:grid-cols-2 gap-3">
               {[
                 { label: "Our Services", desc: "Everything we help with", hash: "services", icon: GraduationCap },
-                { label: "Book a Free Session", desc: "1-on-1 counselling in Mumbai", hash: "booking", icon: Calendar },
+                { label: "Book a Free Session", desc: "1-on-1 counselling in Mumbai", hash: "contact", icon: Calendar },
                 { label: "Free Profile Evaluation", desc: "Know your admission chances", hash: "evaluation", icon: CheckCircle2 },
                 { label: "Check Your Documents", desc: "AI document grading tool", hash: "grader", icon: Award },
                 { label: "Student Success Stories", desc: "Reviews from our students", hash: "success", icon: Briefcase },
