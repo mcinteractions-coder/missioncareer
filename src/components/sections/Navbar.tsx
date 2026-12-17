@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-const logoAsset = { url: "/mission-logo-transparent.png" };
+import { ChristmasLogo } from "@/components/festival/ChristmasLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 type NavItem = { label: string; href?: string; to?: "/success-stories" | "/compare-countries" | "/budget-calculator" };
@@ -70,7 +70,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-2 group shrink-0">
           <div className="relative group-hover:scale-105 transition-transform duration-300">
-            <img src={logoAsset.url} alt="Mission Career" className="h-9 md:h-10 w-auto object-contain drop-shadow-sm" draggable={false} />
+            <ChristmasLogo className="h-11 md:h-12 w-auto object-contain drop-shadow-sm" />
           </div>
           <span className="hidden sm:block text-base md:text-lg font-bold leading-tight bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent whitespace-nowrap">
             

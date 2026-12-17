@@ -1,6 +1,6 @@
 import { Facebook, Instagram, Linkedin, Twitter, ArrowUp, Lock } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-const logoAsset = { url: "/mission-logo-transparent.png" };
+import { ChristmasLogo } from "@/components/festival/ChristmasLogo";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
           <div>
             <div className="inline-block">
-              <img src={logoAsset.url} alt="Mission Career" className="h-12 w-auto drop-shadow-sm" draggable={false} />
+              <ChristmasLogo className="h-16 w-auto drop-shadow-sm" />
             </div>
             <p className="mt-4 text-sm text-background/70 leading-relaxed">
               Helping students achieve their dream of studying abroad with expert counseling and complete admission support.

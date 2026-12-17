@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CalendarCheck } from "lucide-react";
-const logoAsset = { url: "/mission-logo-transparent.png" };
+import { ChristmasLogo } from "@/components/festival/ChristmasLogo";
 
 export function IntroSplash() {
   const [show, setShow] = useState(true);
@@ -63,12 +63,7 @@ export function IntroSplash() {
       <div className="relative text-center px-6 flex flex-col items-center">
         <div className="splash-logo-wrap">
           <div className="splash-logo-glow" />
-          <img
-            src={logoAsset.url}
-            alt="Mission Career"
-            className="splash-logo relative"
-            draggable={false}
-          />
+          <ChristmasLogo className="splash-logo relative" />
         </div>
         <div className="splash-underline mx-auto mt-6" />
         <p className="splash-tag mt-5 text-xs md:text-sm tracking-[0.4em] uppercase text-white/70">

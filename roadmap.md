@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Add a complete public Christmas theme, seasonal Mission Career logo and favicon, with decorated sections/forms/floating controls, reduced-motion support and desktop/mobile verification; leave Admin unchanged.
 - [x] Fix remaining country-guide and splash counseling links, redirect four legacy URLs, and correct analytics pageview counting; verify tests and preview.
 - [x] Recheck previously unconfirmed university admission dates; add only official 2027 confirmations, preserve existing dates/design and verify filters/countdowns.
 - [x] Connect public Deadlines, WorldMap, Globe3D and Document Grader counseling links to the homepage contact form; verify every destination without changing the design.
