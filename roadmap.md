@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Make the full public Christmas theme red and add an opening Santa-and-reindeer arrival with four unwrap games awarding 5%, 10%, 15% and one 100% discount; verify rewards, replay/claim flow, mobile layout and reduced motion.
 - [ ] Add a complete public Christmas theme, seasonal Mission Career logo and favicon, with decorated sections/forms/floating controls, reduced-motion support and desktop/mobile verification; leave Admin unchanged.
 - [x] Fix remaining country-guide and splash counseling links, redirect four legacy URLs, and correct analytics pageview counting; verify tests and preview.
 - [x] Recheck previously unconfirmed university admission dates; add only official 2027 confirmations, preserve existing dates/design and verify filters/countdowns.

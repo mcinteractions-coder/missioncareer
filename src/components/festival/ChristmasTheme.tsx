@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { ChristmasDecor } from "./ChristmasDecor";
+import { ChristmasGiftExperience } from "./gifts/ChristmasGiftExperience";
 
 export function isChristmasRoute(pathname: string) {
   return !pathname.startsWith("/admin");
@@ -20,6 +21,7 @@ export function ChristmasTheme({ children }: { children: ReactNode }) {
     <div className={active ? "theme-christmas min-h-screen" : "min-h-screen"}>
       {children}
       {active && <ChristmasDecor />}
+      {active && <ChristmasGiftExperience />}
     </div>
   );
 }

@@ -701,33 +701,33 @@
   --christmas-ivory: oklch(0.985 0.018 90);
   --christmas-snow: oklch(0.82 0.055 220);
 
-  --background: oklch(0.978 0.018 105);
-  --foreground: oklch(0.25 0.055 155);
-  --card: var(--christmas-ivory);
-  --card-foreground: oklch(0.25 0.055 155);
-  --popover: var(--christmas-ivory);
-  --popover-foreground: oklch(0.25 0.055 155);
+  --background: oklch(0.975 0.03 25);
+  --foreground: oklch(0.27 0.075 22);
+  --card: oklch(0.99 0.015 80);
+  --card-foreground: oklch(0.27 0.075 22);
+  --popover: oklch(0.99 0.015 80);
+  --popover-foreground: oklch(0.27 0.075 22);
   --primary: var(--christmas-red);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.93 0.045 25);
+  --primary-soft: oklch(0.93 0.05 25);
   --primary-glow: var(--christmas-gold);
-  --secondary: oklch(0.94 0.035 145);
-  --secondary-foreground: oklch(0.27 0.06 155);
-  --muted: oklch(0.95 0.025 100);
-  --muted-foreground: oklch(0.46 0.04 155);
+  --secondary: oklch(0.945 0.045 25);
+  --secondary-foreground: oklch(0.32 0.09 22);
+  --muted: oklch(0.95 0.03 25);
+  --muted-foreground: oklch(0.46 0.04 25);
   --accent: oklch(0.9 0.08 85);
-  --accent-foreground: oklch(0.3 0.07 155);
-  --border: oklch(0.85 0.05 90);
-  --input: oklch(0.87 0.04 115);
+  --accent-foreground: oklch(0.32 0.08 22);
+  --border: oklch(0.85 0.065 25);
+  --input: oklch(0.87 0.05 25);
   --ring: var(--christmas-red);
-  --sky-soft: oklch(0.95 0.035 145);
-  --sky-tint: oklch(0.9 0.065 120);
+  --sky-soft: oklch(0.95 0.04 25);
+  --sky-tint: oklch(0.9 0.07 25);
   --gradient-hero:
-    radial-gradient(circle at 12% 12%, oklch(0.9 0.09 85 / 0.55), transparent 38%),
-    radial-gradient(circle at 88% 18%, oklch(0.9 0.07 25 / 0.4), transparent 40%),
-    linear-gradient(145deg, oklch(0.975 0.025 90), oklch(0.93 0.05 145));
+    radial-gradient(circle at 12% 12%, oklch(0.9 0.09 85 / 0.5), transparent 38%),
+    radial-gradient(circle at 88% 18%, oklch(0.82 0.13 25 / 0.36), transparent 42%),
+    linear-gradient(145deg, oklch(0.975 0.03 80), oklch(0.92 0.075 25));
   --gradient-primary: linear-gradient(135deg, var(--christmas-red), var(--christmas-cranberry));
-  --gradient-text: linear-gradient(120deg, var(--christmas-red), var(--christmas-pine));
+  --gradient-text: linear-gradient(120deg, var(--christmas-red), var(--christmas-cranberry));
   --shadow-soft: 0 12px 40px -12px oklch(0.42 0.12 25 / 0.3);
   --shadow-card: 0 5px 24px -6px oklch(0.34 0.09 155 / 0.2);
   --shadow-glow: 0 0 36px oklch(0.76 0.13 82 / 0.42);
@@ -743,31 +743,31 @@
   --christmas-ivory: oklch(0.96 0.025 90);
   --christmas-snow: oklch(0.88 0.05 220);
 
-  --background: oklch(0.16 0.035 155);
+  --background: oklch(0.17 0.055 22);
   --foreground: var(--christmas-ivory);
-  --card: oklch(0.205 0.04 155);
+  --card: oklch(0.22 0.065 22);
   --card-foreground: var(--christmas-ivory);
-  --popover: oklch(0.205 0.04 155);
+  --popover: oklch(0.22 0.065 22);
   --popover-foreground: var(--christmas-ivory);
   --primary: var(--christmas-red);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.29 0.07 25);
+  --primary-soft: oklch(0.29 0.075 25);
   --primary-glow: var(--christmas-gold);
-  --secondary: oklch(0.23 0.045 155);
+  --secondary: oklch(0.26 0.065 22);
   --secondary-foreground: var(--christmas-ivory);
-  --muted: oklch(0.21 0.03 150);
-  --muted-foreground: oklch(0.76 0.035 95);
-  --accent: oklch(0.34 0.07 90);
+  --muted: oklch(0.23 0.05 22);
+  --muted-foreground: oklch(0.78 0.04 80);
+  --accent: oklch(0.34 0.07 75);
   --accent-foreground: oklch(0.96 0.04 90);
-  --border: oklch(0.36 0.055 95);
-  --input: oklch(0.32 0.045 135);
+  --border: oklch(0.38 0.075 25);
+  --input: oklch(0.34 0.065 25);
   --ring: var(--christmas-gold);
-  --sky-soft: oklch(0.22 0.045 155);
-  --sky-tint: oklch(0.28 0.055 130);
+  --sky-soft: oklch(0.24 0.06 22);
+  --sky-tint: oklch(0.3 0.07 25);
   --gradient-hero:
-    radial-gradient(circle at 14% 10%, oklch(0.42 0.12 25 / 0.34), transparent 42%),
-    radial-gradient(circle at 86% 22%, oklch(0.5 0.11 85 / 0.22), transparent 38%),
-    linear-gradient(145deg, oklch(0.16 0.04 155), oklch(0.22 0.065 155));
+    radial-gradient(circle at 14% 10%, oklch(0.5 0.16 25 / 0.34), transparent 42%),
+    radial-gradient(circle at 86% 22%, oklch(0.5 0.11 85 / 0.2), transparent 38%),
+    linear-gradient(145deg, oklch(0.17 0.06 22), oklch(0.27 0.095 25));
   --gradient-primary: linear-gradient(135deg, var(--christmas-red), var(--christmas-cranberry));
   --gradient-text: linear-gradient(120deg, oklch(0.82 0.14 25), var(--christmas-gold));
   --shadow-soft: 0 14px 42px -12px oklch(0 0 0 / 0.58);
@@ -796,7 +796,7 @@
 .theme-christmas input,
 .theme-christmas textarea,
 .theme-christmas select {
-  border-color: color-mix(in oklab, var(--christmas-pine) 28%, var(--input));
+  border-color: color-mix(in oklab, var(--christmas-red) 28%, var(--input));
 }
 
 .theme-christmas input:focus,
@@ -811,12 +811,12 @@
 }
 
 .theme-christmas footer {
-  background: linear-gradient(135deg, oklch(0.2 0.06 155), oklch(0.28 0.08 155));
+  background: linear-gradient(135deg, oklch(0.2 0.075 22), oklch(0.3 0.11 25));
   border-top: 4px solid var(--christmas-gold);
 }
 
 .theme-christmas [data-christmas-logo] {
-  filter: drop-shadow(0 5px 12px oklch(0.34 0.09 155 / 0.2));
+  filter: drop-shadow(0 5px 12px oklch(0.42 0.12 25 / 0.22));
 }
 
 .christmas-light-string {
@@ -969,5 +969,169 @@
     --gradient-primary: linear-gradient(135deg, #df5967, #ae3548);
     --gradient-text: linear-gradient(120deg, #ef8790, #e2bc62);
   }
-  .theme-christmas footer { background: #1c473a; }
+  .theme-christmas footer { background: #6f2030; }
+}
+
+/* Santa's gift arrival and unwrap games */
+.christmas-gift-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 18%, oklch(0.9 0.12 85 / 0.65) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 12%, oklch(1 0 0 / 0.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 72%, oklch(0.9 0.12 85 / 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 22% 82%, oklch(1 0 0 / 0.4) 0 2px, transparent 3px);
+  background-size: 240px 240px, 310px 310px, 380px 380px, 290px 290px;
+}
+
+.santa-arrival-scene {
+  animation: santa-arrive 1.35s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+}
+
+.santa-reindeer {
+  transform-origin: 580px 220px;
+  animation: reindeer-bob 1.1s ease-in-out infinite;
+}
+
+.santa-sleigh {
+  animation: sleigh-bob 1.4s ease-in-out infinite;
+}
+
+.santa-stars {
+  animation: christmas-bulb-glow 1.8s ease-in-out infinite;
+}
+
+.christmas-arrival-kicker {
+  animation: fade-in 0.8s ease-out both;
+}
+
+.christmas-gift-box {
+  position: relative;
+  display: block;
+  width: 6.5rem;
+  height: 6.5rem;
+  filter: drop-shadow(0 12px 12px oklch(0.25 0.08 25 / 0.25));
+}
+
+.christmas-gift-base {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.25rem;
+  height: 4.25rem;
+  border: 3px solid var(--christmas-cranberry);
+  border-radius: 0.45rem 0.45rem 0.8rem 0.8rem;
+  background: linear-gradient(135deg, var(--christmas-gold), oklch(0.88 0.15 95));
+}
+
+.christmas-gift-lid {
+  position: absolute;
+  z-index: 3;
+  top: 1.4rem;
+  left: 0.15rem;
+  right: 0.15rem;
+  height: 1.35rem;
+  border: 3px solid var(--christmas-cranberry);
+  border-radius: 0.45rem;
+  background: var(--christmas-gold);
+  transform-origin: 20% 100%;
+  transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.christmas-gift-lid::before,
+.christmas-gift-lid::after {
+  content: "";
+  position: absolute;
+  bottom: 1rem;
+  width: 2rem;
+  height: 1.35rem;
+  border: 0.55rem solid var(--christmas-red);
+}
+
+.christmas-gift-lid::before {
+  left: 1.6rem;
+  border-radius: 100% 0 0 0;
+  transform: rotate(15deg);
+}
+
+.christmas-gift-lid::after {
+  right: 1.6rem;
+  border-radius: 0 100% 0 0;
+  transform: rotate(-15deg);
+}
+
+.christmas-gift-ribbon {
+  position: absolute;
+  z-index: 2;
+  top: 1.4rem;
+  bottom: 0.25rem;
+  left: 2.65rem;
+  width: 1.2rem;
+  background: var(--christmas-red);
+}
+
+.christmas-gift-number {
+  position: absolute;
+  z-index: 4;
+  right: 1rem;
+  bottom: 0.75rem;
+  display: flex;
+  height: 1.6rem;
+  width: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--christmas-cranberry);
+  color: var(--christmas-ivory);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.christmas-gift-box-open .christmas-gift-lid {
+  transform: translate(-1rem, -3rem) rotate(-18deg);
+}
+
+.christmas-gift-box-open {
+  animation: gift-open-bounce 0.7s ease-out;
+}
+
+@keyframes santa-arrive {
+  from { opacity: 0; transform: translateX(-110vw); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes reindeer-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+
+@keyframes sleigh-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes gift-open-bounce {
+  0% { transform: scale(0.85); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  .christmas-gift-box { width: 5.25rem; height: 5.75rem; }
+  .christmas-gift-base { height: 3.6rem; }
+  .christmas-gift-ribbon { left: 2.05rem; }
+  .christmas-gift-lid::before { left: 1.25rem; }
+  .christmas-gift-lid::after { right: 1.25rem; }
+  .christmas-gift-number { right: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-arrival-scene,
+  .santa-reindeer,
+  .santa-sleigh,
+  .santa-stars,
+  .christmas-arrival-kicker,
+  .christmas-gift-box-open { animation: none !important; }
+  .christmas-gift-lid { transition: none; }
 }

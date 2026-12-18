@@ -7,6 +7,7 @@ vi.mock("@tanstack/react-router", () => ({
   useRouterState: () => "/compare-countries",
 }));
 vi.mock("./ChristmasDecor", () => ({ ChristmasDecor: () => <div data-testid="christmas-decor" /> }));
+vi.mock("./gifts/ChristmasGiftExperience", () => ({ ChristmasGiftExperience: () => null }));
 
 afterEach(cleanup);
 
