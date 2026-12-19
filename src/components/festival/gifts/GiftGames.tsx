@@ -3,6 +3,10 @@ import { Bell, Gift, Snowflake, Star } from "lucide-react";
 
 type GameProps = { onWin: () => void };
 
+function GameProgress({ value, total }: { value: number; total: number }) {
+  return <div className="gift-game-progress" aria-hidden="true"><span style={{ width: `${value / total * 100}%` }} /></div>;
+}
+
 export function SnowflakeSprint({ onWin }: GameProps) {
   const [caught, setCaught] = useState<number[]>([]);
 
@@ -16,7 +20,8 @@ export function SnowflakeSprint({ onWin }: GameProps) {
   return (
     <div>
       <p className="text-sm text-muted-foreground">Catch all six snowflakes to open your 5% reward.</p>
-      <div className="mt-5 grid grid-cols-3 gap-3" aria-label="Snowflakes to catch">
+      <GameProgress value={caught.length} total={6} />
+      <div className="gift-snowfield mt-5 grid grid-cols-3 gap-3" aria-label="Snowflakes to catch">
         {[1, 2, 3, 4, 5, 6].map((flake) => {
           const isCaught = caught.includes(flake);
           return (
@@ -27,7 +32,7 @@ export function SnowflakeSprint({ onWin }: GameProps) {
               aria-pressed={isCaught}
               disabled={isCaught}
               onClick={() => catchFlake(flake)}
-              className="flex aspect-square items-center justify-center rounded-2xl border border-border bg-secondary text-primary transition-all hover:-translate-y-1 hover:border-primary disabled:opacity-25"
+              className="gift-snowflake-target flex aspect-square items-center justify-center rounded-2xl border border-border bg-secondary text-primary transition-all hover:-translate-y-1 hover:border-primary disabled:opacity-25"
             >
               <Snowflake className="h-9 w-9" />
             </button>
@@ -71,6 +76,7 @@ export function GiftMatch({ onWin }: GameProps) {
   return (
     <div>
       <p className="text-sm text-muted-foreground">Match all four pairs to open your 10% reward.</p>
+      <GameProgress value={matched.length} total={4} />
       <div className="mt-5 grid grid-cols-4 gap-2.5" aria-label="Gift matching cards">
         {MEMORY_DECK.map((symbol, index) => {
           const visible = opened.includes(index) || matched.includes(symbol);
@@ -82,7 +88,7 @@ export function GiftMatch({ onWin }: GameProps) {
               aria-label={`Memory card ${index + 1}`}
               aria-pressed={visible}
               onClick={() => turnCard(index)}
-              className="flex aspect-square items-center justify-center rounded-xl border border-border bg-secondary text-primary transition-transform hover:-translate-y-0.5"
+              className={`gift-memory-card ${visible ? "gift-memory-revealed" : ""} flex aspect-square items-center justify-center rounded-xl border border-border bg-secondary text-primary transition-transform hover:-translate-y-0.5`}
             >
               {visible ? <Icon className="h-7 w-7" /> : <span className="text-2xl font-extrabold">?</span>}
             </button>
@@ -133,6 +139,7 @@ export function StudyQuiz({ onWin }: GameProps) {
   return (
     <div>
       <p className="text-sm text-muted-foreground">Answer three study-abroad questions for your 15% reward.</p>
+      <GameProgress value={index} total={QUIZ.length} />
       <p className="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Question {index + 1} of {QUIZ.length}</p>
       <h3 className="mt-2 text-xl font-bold text-foreground">{question.question}</h3>
       <div className="mt-4 grid gap-2.5">
@@ -182,6 +189,7 @@ export function GoldenWordPuzzle({ onWin }: GameProps) {
   return (
     <div>
       <p className="text-sm text-muted-foreground">Unscramble all three words to open the golden 100% reward.</p>
+      <GameProgress value={index} total={WORDS.length} />
       <p className="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Golden word {index + 1} of {WORDS.length}</p>
       <p className="mt-3 rounded-2xl bg-secondary p-4 text-center text-2xl font-extrabold tracking-[0.18em] text-foreground">{word.scrambled}</p>
       <p className="mt-2 text-sm text-muted-foreground">Hint: {word.hint}</p>

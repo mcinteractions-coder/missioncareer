@@ -1,4 +1,5 @@
 import { Snowflake } from "lucide-react";
+import { SantaPoses } from "./SantaPoses";
 
 const SNOWFLAKES = [
   { left: 3, delay: -4, duration: 17, size: 15 },
@@ -20,7 +21,7 @@ const BULBS = [8, 20, 32, 44, 56, 68, 80, 92];
 
 export function ChristmasDecor() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-[45] overflow-hidden" aria-hidden="true">
+    <><SantaPoses /><div className="pointer-events-none fixed inset-0 z-[45] overflow-hidden" aria-hidden="true">
       <div className="christmas-light-string">
         {BULBS.map((left, index) => (
           <span
@@ -45,6 +46,6 @@ export function ChristmasDecor() {
           />
         ))}
       </div>
-    </div>
+    </div></>
   );
 }
