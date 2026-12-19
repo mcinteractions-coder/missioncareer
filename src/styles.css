@@ -701,33 +701,33 @@
   --christmas-ivory: oklch(0.985 0.018 90);
   --christmas-snow: oklch(0.82 0.055 220);
 
-  --background: oklch(0.975 0.03 25);
-  --foreground: oklch(0.27 0.075 22);
-  --card: oklch(0.99 0.015 80);
-  --card-foreground: oklch(0.27 0.075 22);
-  --popover: oklch(0.99 0.015 80);
-  --popover-foreground: oklch(0.27 0.075 22);
-  --primary: var(--christmas-red);
+  --background: oklch(0.48 0.19 24);
+  --foreground: var(--christmas-ivory);
+  --card: oklch(0.54 0.19 24);
+  --card-foreground: var(--christmas-ivory);
+  --popover: oklch(0.48 0.18 24);
+  --popover-foreground: var(--christmas-ivory);
+  --primary: oklch(0.92 0.08 85);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.93 0.05 25);
+  --primary-soft: oklch(0.43 0.16 24);
   --primary-glow: var(--christmas-gold);
-  --secondary: oklch(0.945 0.045 25);
-  --secondary-foreground: oklch(0.32 0.09 22);
-  --muted: oklch(0.95 0.03 25);
-  --muted-foreground: oklch(0.46 0.04 25);
-  --accent: oklch(0.9 0.08 85);
-  --accent-foreground: oklch(0.32 0.08 22);
-  --border: oklch(0.85 0.065 25);
-  --input: oklch(0.87 0.05 25);
+  --secondary: oklch(0.44 0.17 24);
+  --secondary-foreground: var(--christmas-ivory);
+  --muted: oklch(0.45 0.16 24);
+  --muted-foreground: oklch(0.91 0.03 65);
+  --accent: oklch(0.4 0.15 24);
+  --accent-foreground: var(--christmas-ivory);
+  --border: oklch(0.72 0.12 35);
+  --input: oklch(0.7 0.13 35);
   --ring: var(--christmas-red);
-  --sky-soft: oklch(0.95 0.04 25);
-  --sky-tint: oklch(0.9 0.07 25);
+  --sky-soft: oklch(0.5 0.18 24);
+  --sky-tint: oklch(0.57 0.19 24);
   --gradient-hero:
     radial-gradient(circle at 12% 12%, oklch(0.9 0.09 85 / 0.5), transparent 38%),
     radial-gradient(circle at 88% 18%, oklch(0.82 0.13 25 / 0.36), transparent 42%),
-    linear-gradient(145deg, oklch(0.975 0.03 80), oklch(0.92 0.075 25));
+    linear-gradient(145deg, oklch(0.49 0.2 24), oklch(0.58 0.21 26));
   --gradient-primary: linear-gradient(135deg, var(--christmas-red), var(--christmas-cranberry));
-  --gradient-text: linear-gradient(120deg, var(--christmas-red), var(--christmas-cranberry));
+  --gradient-text: linear-gradient(120deg, var(--christmas-ivory), var(--christmas-gold));
   --shadow-soft: 0 12px 40px -12px oklch(0.42 0.12 25 / 0.3);
   --shadow-card: 0 5px 24px -6px oklch(0.34 0.09 155 / 0.2);
   --shadow-glow: 0 0 36px oklch(0.76 0.13 82 / 0.42);
@@ -911,30 +911,30 @@
     --christmas-gold: #d3a747;
     --christmas-ivory: #fffaf0;
     --christmas-snow: #a9c9df;
-    --background: #f7f8ef;
-    --foreground: #203f36;
-    --card: #fffaf0;
-    --card-foreground: #203f36;
-    --popover: #fffaf0;
-    --popover-foreground: #203f36;
-    --primary: #bd2f42;
+    --background: #bb1731;
+    --foreground: #fffaf0;
+    --card: #cc243d;
+    --card-foreground: #fffaf0;
+    --popover: #af1930;
+    --popover-foreground: #fffaf0;
+    --primary: #ffe4ab;
     --primary-foreground: #ffffff;
-    --primary-soft: #f3dfe0;
+    --primary-soft: #9c152a;
     --primary-glow: #d3a747;
-    --secondary: #e5eee3;
-    --secondary-foreground: #285044;
-    --muted: #eef0e5;
-    --muted-foreground: #587267;
-    --accent: #ecdcb2;
-    --accent-foreground: #285044;
-    --border: #d7ceb0;
-    --input: #cdd6c3;
+    --secondary: #a91830;
+    --secondary-foreground: #fffaf0;
+    --muted: #aa1830;
+    --muted-foreground: #ffe2d5;
+    --accent: #96142a;
+    --accent-foreground: #fffaf0;
+    --border: #e97878;
+    --input: #e97878;
     --ring: #bd2f42;
-    --sky-soft: #e5eee3;
-    --sky-tint: #d4e1ce;
-    --gradient-hero: linear-gradient(145deg, #fff8e9, #e3eddf);
+    --sky-soft: #a91830;
+    --sky-tint: #d0273e;
+    --gradient-hero: linear-gradient(145deg, #b91932, #db2942);
     --gradient-primary: linear-gradient(135deg, #bd2f42, #922337);
-    --gradient-text: linear-gradient(120deg, #bd2f42, #245a48);
+    --gradient-text: linear-gradient(120deg, #fffaf0, #d3a747);
     --shadow-soft: 0 12px 40px -12px rgba(146, 35, 55, 0.3);
     --shadow-card: 0 5px 24px -6px rgba(36, 90, 72, 0.2);
     --shadow-glow: 0 0 36px rgba(211, 167, 71, 0.42);
@@ -986,16 +986,16 @@
 }
 
 .santa-arrival-scene {
-  animation: santa-arrive 1.35s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+  animation: santa-arrive 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .santa-reindeer {
   transform-origin: 580px 220px;
-  animation: reindeer-bob 1.1s ease-in-out infinite;
+  animation: reindeer-bob 1.2s ease-in-out 4;
 }
 
 .santa-sleigh {
-  animation: sleigh-bob 1.4s ease-in-out infinite;
+  animation: sleigh-bob 1.5s ease-in-out 3;
 }
 
 .santa-stars {
@@ -1097,8 +1097,10 @@
 }
 
 @keyframes santa-arrive {
-  from { opacity: 0; transform: translateX(-110vw); }
-  to { opacity: 1; transform: translateX(0); }
+  0% { opacity: 0; transform: translate(-90vw, -80px) rotate(-9deg) scale(0.75); }
+  60% { opacity: 1; transform: translate(24px, -12px) rotate(3deg) scale(1.03); }
+  80% { transform: translate(-8px, 5px) rotate(-1deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
 }
 
 @keyframes reindeer-bob {
@@ -1134,4 +1136,27 @@
   .christmas-arrival-kicker,
   .christmas-gift-box-open { animation: none !important; }
   .christmas-gift-lid { transition: none; }
+}
+
+/* Detailed character motion settles after the welcome, rather than looping forever. */
+.santa-illustration { overflow: visible; filter: drop-shadow(0 18px 20px color-mix(in oklab, var(--christmas-cranberry) 45%, transparent)); }
+.santa-arrival-content { isolation: isolate; }
+.santa-arrival-content::before {
+  content: ""; position: absolute; z-index: -1; width: min(85vw, 760px); height: 440px;
+  border-radius: 50%; background: radial-gradient(ellipse, color-mix(in oklab, var(--christmas-gold) 22%, transparent), transparent 68%);
+}
+.santa-wave { transform-origin: 155px 149px; animation: santa-wave 0.7s ease-in-out 6; }
+.reindeer-leg { transform-box: fill-box; transform-origin: top center; animation: reindeer-gallop 0.6s ease-in-out 8; }
+.reindeer-leg-middle { animation-delay: -0.3s; }
+.reindeer-leg-front { animation-delay: -0.15s; }
+.reindeer-nose-glow { animation: nose-glow 1s ease-in-out 5; }
+.reindeer-bell { transform-origin: 666px 172px; animation: bell-swing 0.6s ease-in-out 8; }
+.santa-ground-shadow { animation: shadow-land 1.8s ease-out both; }
+@keyframes santa-wave { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(17deg); } }
+@keyframes reindeer-gallop { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(18deg); } }
+@keyframes nose-glow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@keyframes bell-swing { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(15deg); } }
+@keyframes shadow-land { from { opacity: 0; transform: scaleX(0.4); } to { opacity: 0.25; transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .santa-wave, .reindeer-leg, .reindeer-nose-glow, .reindeer-bell, .santa-ground-shadow { animation: none !important; }
 }
