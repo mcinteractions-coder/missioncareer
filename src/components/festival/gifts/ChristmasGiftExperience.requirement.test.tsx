@@ -54,9 +54,9 @@ describe("Visitors can open Santa's gift games and win 5%, 10%, 15% and 100% dis
 
   it("A visitor answers all three study questions in the third gift and wins 15% off", () => {
     openGift(3, "Santa's Study Quiz");
-    fireEvent.click(screen.getByRole("button", { name: "SOP", exact: true }));
-    fireEvent.click(screen.getByRole("button", { name: "IELTS", exact: true }));
-    fireEvent.click(screen.getByRole("button", { name: "Offer letter", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "SOP" }));
+    fireEvent.click(screen.getByRole("button", { name: "IELTS" }));
+    fireEvent.click(screen.getByRole("button", { name: "Offer letter" }));
     expectReward(15);
   });
 
