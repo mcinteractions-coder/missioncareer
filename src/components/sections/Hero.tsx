@@ -24,12 +24,23 @@ const stats = [
   { value: 20, suffix: "+", label: "Global Destinations" },
 ];
 
-function TeamCard({ img, initial, name, role }: { img?: string; initial?: string; name: string; role: string }) {
+function TeamCard({ img, initial, name, role, capPose }: { img?: string; initial?: string; name: string; role: string; capPose: string }) {
   return (
     <div className="bg-card rounded-2xl md:rounded-3xl shadow-card p-3 md:p-5 hover-lift">
-      <div className="aspect-square rounded-xl md:rounded-2xl overflow-hidden bg-gradient-to-br from-primary-soft to-sky-tint mb-2 md:mb-3 flex items-center justify-center">
+      <div className={`team-christmas-portrait team-cap-${capPose} relative aspect-square rounded-xl md:rounded-2xl bg-gradient-to-br from-primary-soft to-sky-tint mb-2 md:mb-3 flex items-center justify-center`}>
         {img ? (
-          <img src={img} alt={name} className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105" draggable={false} />
+          <>
+            <img src={img} alt={name} className="w-full h-full rounded-xl md:rounded-2xl object-cover object-top" draggable={false} />
+            <svg className="team-santa-cap" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+              <path d="M17 78 Q22 43 49 17 Q68 2 89 18 Q102 30 101 53 L88 57 Q86 32 71 35 Q68 53 94 79Z" fill="#bd1536" stroke="#780e28" strokeWidth="2" />
+              <path d="M27 70 Q36 42 56 23 Q43 49 43 73Z" fill="#ed4860" opacity=".65" />
+              <path d="M62 38 Q65 60 83 72" fill="none" stroke="#8d102d" strokeWidth="4" strokeLinecap="round" />
+              <path d="M18 73 Q54 67 94 74 Q99 80 95 91 Q55 85 17 91 Q11 82 18 73Z" fill="#fffaf0" stroke="#e1d8d0" strokeWidth="2" />
+              <path d="M21 87 Q54 82 91 87" fill="none" stroke="#ede5dc" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="98" cy="55" r="13" fill="#fffaf0" stroke="#e1d8d0" strokeWidth="2" />
+              <circle cx="94" cy="51" r="5" fill="#fff" />
+            </svg>
+          </>
         ) : (
           <div className="w-16 h-16 rounded-2xl bg-gradient-primary text-primary-foreground text-3xl font-bold flex items-center justify-center">
             {initial}
@@ -152,10 +163,10 @@ export function Hero() {
             <div className="hidden md:block absolute -top-8 -right-8 w-40 h-40 border-2 border-dashed border-primary/30 rounded-full animate-float" />
             <div className="hidden md:block absolute -bottom-8 -left-8 w-32 h-32 border-2 border-dashed border-primary/20 rounded-full" />
             <div className="grid grid-cols-2 gap-3 md:gap-4 relative">
-              <TeamCard img={pooja} name="Pooja Welling" role="Founder and Director" />
-              <TeamCard img={gautam} name="Gautam Umashankar" role="International Admission Expert" />
-              <TeamCard img={reema} name="Reema Welling" role="Admin Head" />
-              <TeamCard img={julee} name="Julee Shakya" role="Admin Executive" />
+              <TeamCard img={pooja} name="Pooja Welling" role="Founder and Director" capPose="pooja" />
+              <TeamCard img={gautam} name="Gautam Umashankar" role="International Admission Expert" capPose="gautam" />
+              <TeamCard img={reema} name="Reema Welling" role="Admin Head" capPose="reema" />
+              <TeamCard img={julee} name="Julee Shakya" role="Admin Executive" capPose="julee" />
 
             </div>
           </div>
