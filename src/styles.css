@@ -694,38 +694,38 @@
 
 /* ===== Christmas theme (public routes only; see ChristmasTheme) ===== */
 .theme-christmas {
-  --christmas-red: oklch(0.52 0.21 15);
-  --christmas-cranberry: oklch(0.42 0.19 15);
+  --christmas-red: #a31332;
+  --christmas-cranberry: #710d25;
   --christmas-pine: oklch(0.34 0.09 155);
   --christmas-gold: oklch(0.76 0.13 82);
   --christmas-ivory: oklch(0.985 0.018 90);
   --christmas-snow: oklch(0.82 0.055 220);
 
-  --background: oklch(0.48 0.19 15);
+  --background: #790e28;
   --foreground: var(--christmas-ivory);
-  --card: oklch(0.54 0.19 15);
+  --card: #90132f;
   --card-foreground: var(--christmas-ivory);
-  --popover: oklch(0.48 0.18 15);
+  --popover: #790e28;
   --popover-foreground: var(--christmas-ivory);
   --primary: oklch(0.92 0.08 85);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.43 0.16 15);
+  --primary-soft: #710d25;
   --primary-glow: var(--christmas-gold);
-  --secondary: oklch(0.44 0.17 15);
+  --secondary: #710d25;
   --secondary-foreground: var(--christmas-ivory);
-  --muted: oklch(0.45 0.16 15);
+  --muted: #76112b;
   --muted-foreground: oklch(0.91 0.03 65);
-  --accent: oklch(0.4 0.15 15);
+  --accent: #680d23;
   --accent-foreground: var(--christmas-ivory);
   --border: oklch(0.72 0.12 35);
   --input: oklch(0.7 0.13 35);
   --ring: var(--christmas-red);
-  --sky-soft: oklch(0.5 0.18 15);
-  --sky-tint: oklch(0.57 0.19 15);
+  --sky-soft: #82102c;
+  --sky-tint: #981735;
   --gradient-hero:
-    radial-gradient(circle at 12% 12%, oklch(0.65 0.22 15 / 0.4), transparent 38%),
-    radial-gradient(circle at 88% 18%, oklch(0.82 0.13 15 / 0.36), transparent 42%),
-    linear-gradient(145deg, oklch(0.49 0.2 15), oklch(0.58 0.21 15));
+    radial-gradient(circle at 12% 12%, #a3133240, transparent 38%),
+    radial-gradient(circle at 88% 18%, #b5224540, transparent 42%),
+    linear-gradient(145deg, #700b24, #961432);
   --gradient-primary: linear-gradient(135deg, var(--christmas-red), var(--christmas-cranberry));
   --gradient-text: linear-gradient(120deg, var(--christmas-ivory), var(--christmas-gold));
   --shadow-soft: 0 12px 40px -12px oklch(0.42 0.12 15 / 0.3);
@@ -736,38 +736,38 @@
 }
 
 .dark .theme-christmas {
-  --christmas-red: oklch(0.68 0.22 15);
-  --christmas-cranberry: oklch(0.52 0.19 15);
+  --christmas-red: #a9193b;
+  --christmas-cranberry: #7e0f2b;
   --christmas-pine: oklch(0.65 0.11 155);
   --christmas-gold: oklch(0.82 0.14 85);
   --christmas-ivory: oklch(0.96 0.025 90);
   --christmas-snow: oklch(0.88 0.05 220);
 
-  --background: oklch(0.36 0.15 15);
+  --background: #4b071a;
   --foreground: var(--christmas-ivory);
-  --card: oklch(0.42 0.17 15);
+  --card: #661027;
   --card-foreground: var(--christmas-ivory);
-  --popover: oklch(0.42 0.17 15);
+  --popover: #661027;
   --popover-foreground: var(--christmas-ivory);
   --primary: oklch(0.92 0.08 85);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.33 0.14 15);
+  --primary-soft: #510a1d;
   --primary-glow: var(--christmas-gold);
-  --secondary: oklch(0.38 0.15 15);
+  --secondary: #590b21;
   --secondary-foreground: var(--christmas-ivory);
-  --muted: oklch(0.37 0.14 15);
+  --muted: #560d22;
   --muted-foreground: oklch(0.78 0.04 80);
-  --accent: oklch(0.34 0.07 75);
+  --accent: #650e28;
   --accent-foreground: oklch(0.96 0.04 90);
   --border: oklch(0.6 0.17 15);
   --input: oklch(0.58 0.16 15);
   --ring: var(--christmas-gold);
-  --sky-soft: oklch(0.4 0.16 15);
-  --sky-tint: oklch(0.46 0.18 15);
+  --sky-soft: #610c25;
+  --sky-tint: #7d1230;
   --gradient-hero:
-    radial-gradient(circle at 14% 10%, oklch(0.5 0.16 15 / 0.34), transparent 42%),
-    radial-gradient(circle at 86% 22%, oklch(0.5 0.11 85 / 0.2), transparent 38%),
-    linear-gradient(145deg, oklch(0.36 0.16 15), oklch(0.46 0.19 15));
+    radial-gradient(circle at 14% 10%, #99133340, transparent 42%),
+    radial-gradient(circle at 86% 22%, #ba264030, transparent 38%),
+    linear-gradient(145deg, #4b071a, #710d29);
   --gradient-primary: linear-gradient(135deg, var(--christmas-red), var(--christmas-cranberry));
   --gradient-text: linear-gradient(120deg, oklch(0.82 0.14 15), var(--christmas-gold));
   --shadow-soft: 0 14px 42px -12px oklch(0 0 0 / 0.58);
@@ -905,68 +905,68 @@
 
 @supports not (color: oklch(0 0 0)) {
   .theme-christmas {
-    --christmas-red: #bd2f42;
-    --christmas-cranberry: #922337;
+    --christmas-red: #a31332;
+    --christmas-cranberry: #710d25;
     --christmas-pine: #245a48;
     --christmas-gold: #d3a747;
     --christmas-ivory: #fffaf0;
     --christmas-snow: #a9c9df;
-    --background: #bb1731;
+    --background: #790e28;
     --foreground: #fffaf0;
-    --card: #cc243d;
+    --card: #90132f;
     --card-foreground: #fffaf0;
-    --popover: #af1930;
+    --popover: #790e28;
     --popover-foreground: #fffaf0;
     --primary: #ffe4ab;
     --primary-foreground: #ffffff;
-    --primary-soft: #9c152a;
+    --primary-soft: #710d25;
     --primary-glow: #d3a747;
-    --secondary: #a91830;
+    --secondary: #710d25;
     --secondary-foreground: #fffaf0;
-    --muted: #aa1830;
+    --muted: #76112b;
     --muted-foreground: #ffe2d5;
-    --accent: #96142a;
+    --accent: #680d23;
     --accent-foreground: #fffaf0;
     --border: #e97878;
     --input: #e97878;
-    --ring: #bd2f42;
-    --sky-soft: #a91830;
-    --sky-tint: #d0273e;
-    --gradient-hero: linear-gradient(145deg, #b91932, #db2942);
-    --gradient-primary: linear-gradient(135deg, #bd2f42, #922337);
+    --ring: #a31332;
+    --sky-soft: #710d25;
+    --sky-tint: #981735;
+    --gradient-hero: linear-gradient(145deg, #700b24, #961432);
+    --gradient-primary: linear-gradient(135deg, #a31332, #710d25);
     --gradient-text: linear-gradient(120deg, #fffaf0, #d3a747);
     --shadow-soft: 0 12px 40px -12px rgba(146, 35, 55, 0.3);
     --shadow-card: 0 5px 24px -6px rgba(36, 90, 72, 0.2);
     --shadow-glow: 0 0 36px rgba(211, 167, 71, 0.42);
   }
   .dark .theme-christmas {
-    --christmas-red: #df5967;
-    --christmas-cranberry: #ae3548;
+    --christmas-red: #a9193b;
+    --christmas-cranberry: #7e0f2b;
     --christmas-pine: #71b397;
     --christmas-gold: #e2bc62;
     --christmas-ivory: #f8f2e4;
     --christmas-snow: #c4dfed;
-    --background: #850e2d;
+    --background: #4b071a;
     --foreground: #f8f2e4;
-    --card: #a31639;
+    --card: #661027;
     --card-foreground: #f8f2e4;
-    --popover: #a31639;
+    --popover: #661027;
     --popover-foreground: #f8f2e4;
-    --primary: #df5967;
-    --primary-soft: #4a3034;
-    --secondary: #921332;
+    --primary: #a9193b;
+    --primary-soft: #510a1d;
+    --secondary: #590b21;
     --secondary-foreground: #f8f2e4;
-    --muted: #8c1230;
+    --muted: #560d22;
     --muted-foreground: #c6c6ad;
-    --accent: #544c31;
+    --accent: #650e28;
     --accent-foreground: #f4e7c4;
     --border: #5b5a42;
     --input: #3c5142;
     --ring: #e2bc62;
-    --sky-soft: #9b1537;
-    --sky-tint: #b01c42;
-    --gradient-hero: linear-gradient(145deg, #850e2d, #ac1940);
-    --gradient-primary: linear-gradient(135deg, #df5967, #ae3548);
+    --sky-soft: #610c25;
+    --sky-tint: #7d1230;
+    --gradient-hero: linear-gradient(145deg, #4b071a, #710d29);
+    --gradient-primary: linear-gradient(135deg, #a9193b, #7e0f2b);
     --gradient-text: linear-gradient(120deg, #ef8790, #e2bc62);
   }
   .theme-christmas footer { background: #6f2030; }
