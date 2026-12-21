@@ -1198,6 +1198,6 @@
   filter: drop-shadow(0 2px 2px #38061455);
 }
 .team-cap-pooja { --cap-width: 36%; --cap-left: 34%; --cap-top: -3%; --cap-angle: -9deg; }
-.team-cap-gautam { --cap-width: 38%; --cap-left: 27%; --cap-top: -7%; --cap-angle: -4deg; }
-.team-cap-reema { --cap-width: 43%; --cap-left: 31%; --cap-top: -2%; --cap-angle: 16deg; }
+.team-cap-gautam { --cap-width: 38%; --cap-left: 33%; --cap-top: -7%; --cap-angle: -4deg; }
+.team-cap-reema { --cap-width: 43%; --cap-left: 34%; --cap-top: -1%; --cap-angle: 10deg; }
 .team-cap-julee { --cap-width: 35%; --cap-left: 35%; --cap-top: 0%; --cap-angle: -5deg; }
