@@ -779,6 +779,11 @@
   background: var(--gradient-hero);
 }
 
+/* Cream primary surfaces need cherry text; red gradients keep their light text. */
+.theme-christmas .bg-primary {
+  --primary-foreground: #4b071a;
+}
+
 .theme-christmas section {
   border-top: 1px solid color-mix(in oklab, var(--christmas-gold) 24%, transparent);
 }
@@ -952,7 +957,7 @@
     --card-foreground: #f8f2e4;
     --popover: #661027;
     --popover-foreground: #f8f2e4;
-    --primary: #a9193b;
+    --primary: #ffe4ab;
     --primary-soft: #510a1d;
     --secondary: #590b21;
     --secondary-foreground: #f8f2e4;
