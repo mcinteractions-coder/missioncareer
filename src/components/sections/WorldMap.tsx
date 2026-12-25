@@ -207,7 +207,7 @@ export function WorldMap() {
               <Geographies geography={GEO_URL}>
                 {({ geographies }) =>
                   geographies.map((geo) => {
-                    const name = geo.properties.name as string;
+                    const name = String(geo.properties?.["name"] ?? "");
                     const info = COUNTRIES[name];
                     const isActive = info && active.name === info.name;
                     const isHover = hover === name && info;
@@ -229,17 +229,14 @@ export function WorldMap() {
                         onMouseLeave={() => setHover(null)}
                         onClick={() => { if (info) setActive(info); }}
                         filter={isActive || isHover ? "url(#countryGlow)" : undefined}
+                        fill={fill}
+                        className="active:[fill:url(#activeGrad)]"
                         style={{
-                          default: {
-                            fill,
-                            stroke: t.stroke,
-                            strokeWidth: 0.5,
-                            outline: "none",
-                            transition: "fill 0.4s ease, transform 0.4s ease",
-                            cursor: info ? "pointer" : "default",
-                          },
-                          hover: { fill, outline: "none" },
-                          pressed: { fill: "url(#activeGrad)", outline: "none" },
+                          stroke: t.stroke,
+                          strokeWidth: 0.5,
+                          outline: "none",
+                          transition: "fill 0.4s ease, transform 0.4s ease",
+                          cursor: info ? "pointer" : "default",
                         }}
                       />
                     );
