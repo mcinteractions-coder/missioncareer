@@ -1,6 +1,7 @@
 # Tasks
-- [ ] Apply available dependency security fixes and verify tests, maps and calculators.
-- [ ] Investigate country comparison removal and add regression coverage; verify desktop and phone.
+- [x] Apply available dependency security fixes and verify tests, maps and calculators; production dependency scan reports no known vulnerabilities.
+- [x] Investigate country comparison removal and add regression coverage; desktop and phone removal/add/replacement and map selection verified after controls load.
+- [ ] Fix the previously reported Santa decoration page-loading mismatch; outside the selected security and comparison scope, awaiting approval.
 - [ ] Apply cherry red in both modes, add varied Santa poses across public sections, and add Santa–reindeer action games; check desktop, mobile and rewards.
 - [ ] Make the full public Christmas theme red and add an opening Santa-and-reindeer arrival with four unwrap games awarding 5%, 10%, 15% and one 100% discount; verify rewards, replay/claim flow, mobile layout and reduced motion.
 - [ ] Add a complete public Christmas theme, seasonal Mission Career logo and favicon, with decorated sections/forms/floating controls, reduced-motion support and desktop/mobile verification; leave Admin unchanged.

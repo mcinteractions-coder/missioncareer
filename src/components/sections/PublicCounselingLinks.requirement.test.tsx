@@ -93,6 +93,14 @@ describe("Public counseling buttons open the contact form", () => {
     expect(screen.getByRole("link", { name: /Free counseling for/ }).getAttribute("href")).toBe("#contact");
   });
 
+  it("A visitor selecting Canada on the map sees Canada's counseling link", () => {
+    render(<WorldMap />);
+    fireEvent.click(screen.getByRole("button", { name: "🇨🇦 Canada" }));
+
+    expect(screen.getByRole("link", { name: "Free counseling for Canada" }).getAttribute("href")).toBe("#contact");
+    expect(screen.queryByRole("link", { name: "Free counseling for USA" })).toBeNull();
+  });
+
   it("A visitor who selects a globe university reaches the contact form", async () => {
     const { container } = render(<Globe3D />);
     const firstUniversityPin = container.querySelectorAll("mesh")[3];
