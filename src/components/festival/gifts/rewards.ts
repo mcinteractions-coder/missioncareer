@@ -10,10 +10,10 @@ export type GiftDefinition = {
 
 export const ELIGIBLE_DESTINATIONS = "USA, UK, Canada, Australia, Ireland and New Zealand";
 
-export const CHRISTMAS_GIFTS: GiftDefinition[] = [
+export const NEW_YEAR_GIFTS: GiftDefinition[] = [
   { id: "snowflakes", giftNumber: 1, gameTitle: "Snowflake Sprint", percent: 5, code: "MC-XMAS5" },
   { id: "memory", giftNumber: 2, gameTitle: "Gift Match", percent: 10, code: "MC-XMAS10" },
-  { id: "quiz", giftNumber: 3, gameTitle: "Santa's Study Quiz", percent: 15, code: "MC-XMAS15" },
+  { id: "quiz", giftNumber: 3, gameTitle: "New Year Study Quiz", percent: 15, code: "MC-XMAS15" },
   { id: "words", giftNumber: 4, gameTitle: "Golden Word Puzzle", percent: 100, code: "MC-XMAS100" },
 ];
 

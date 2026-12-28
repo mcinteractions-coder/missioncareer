@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
-import { ChristmasLogo } from "@/components/festival/ChristmasLogo";
+import { NewYearLogo } from "@/components/festival/NewYearLogo";
 
 export function ToolHeader({ kicker, title, intro, children }: { kicker: string; title: ReactNode; intro: string; children?: ReactNode }) {
   return (
@@ -11,7 +11,7 @@ export function ToolHeader({ kicker, title, intro, children }: { kicker: string;
       <div className="relative container mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-3">
         <Link to="/" aria-label="Back to Mission Career home" className="flex shrink-0 items-center gap-2 rounded-full bg-card/70 backdrop-blur px-3 sm:px-4 py-2 text-sm font-semibold text-foreground shadow-card hover:text-primary">
           <ArrowLeft className="h-4 w-4" />
-          <ChristmasLogo className="h-8 w-auto object-contain" />
+          <NewYearLogo className="h-8 w-auto object-contain" />
           <span className="sr-only">Mission Career</span>
         </Link>
         <nav className="flex min-w-0 items-center gap-0.5 sm:gap-2 overflow-x-auto text-sm font-semibold whitespace-nowrap [scrollbar-width:none]">

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { ChristmasGiftExperience } from "./ChristmasGiftExperience";
+import { NewYearGiftExperience } from "./NewYearGiftExperience";
 
 afterEach(() => {
   cleanup();
@@ -10,9 +10,9 @@ afterEach(() => {
 });
 
 function openGift(number: number, gameName: string) {
-  sessionStorage.setItem("mc_christmas_gifts_seen", "1");
-  render(<ChristmasGiftExperience />);
-  fireEvent.click(screen.getByRole("button", { name: "Christmas Gifts" }));
+  sessionStorage.setItem("mc_new_year_gifts_seen", "1");
+  render(<NewYearGiftExperience />);
+  fireEvent.click(screen.getByRole("button", { name: "New Year Gifts" }));
   fireEvent.click(screen.getByRole("button", { name: `Unwrap gift ${number}` }));
   expect(screen.getByText(`Gift ${number} is unwrapped!`)).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: `Play ${gameName}` }));
@@ -26,11 +26,11 @@ function expectReward(percent: number) {
   expect(claim.getAttribute("href")).toContain("wa.me");
 }
 
-describe("Visitors can open Santa's gift games and win 5%, 10%, 15% and 100% discounts", () => {
-  it("A first-time visitor sees Santa and his reindeer bringing four gift games", () => {
-    render(<ChristmasGiftExperience />);
-    expect(screen.getByRole("dialog", { name: "Santa's Christmas gift games" })).toBeTruthy();
-    expect(screen.getByRole("img", { name: "Santa carrying gifts with his reindeer" })).toBeTruthy();
+describe("Visitors can open New Year gift games and win 5%, 10%, 15% and 100% discounts", () => {
+  it("A first-time visitor sees New Year fireworks and four gift games", () => {
+    render(<NewYearGiftExperience />);
+    expect(screen.getByRole("dialog", { name: "New Year gift games" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "New Year fireworks above four gift boxes" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "See my gifts" }));
     expect(screen.getAllByRole("button", { name: /Unwrap gift [1-4]/ })).toHaveLength(4);
   });
@@ -53,7 +53,7 @@ describe("Visitors can open Santa's gift games and win 5%, 10%, 15% and 100% dis
   });
 
   it("A visitor answers all three study questions in the third gift and wins 15% off", () => {
-    openGift(3, "Santa's Study Quiz");
+    openGift(3, "New Year Study Quiz");
     fireEvent.click(screen.getByRole("button", { name: "SOP" }));
     fireEvent.click(screen.getByRole("button", { name: "IELTS" }));
     fireEvent.click(screen.getByRole("button", { name: "Offer letter" }));

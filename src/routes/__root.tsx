@@ -13,7 +13,7 @@ import { useEffect } from "react";
 import appCss from "../styles.css?url";
 import smartTvLegacyCss from "../smart-tv-legacy.css?raw";
 import { ChatBot } from "@/components/ChatBot";
-import { ChristmasTheme } from "@/components/festival/ChristmasTheme";
+import { NewYearTheme } from "@/components/festival/NewYearTheme";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { VisitorTracker } from "@/components/VisitorTracker";
 import { SectionEngagementTracker } from "@/components/SectionEngagementTracker";
@@ -170,7 +170,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "shortcut icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "apple-touch-icon", href: "/mission-logo-christmas.svg" },
+      { rel: "apple-touch-icon", href: "/mission-logo.png" },
     ],
     scripts: [
       {
@@ -254,14 +254,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ChristmasTheme>
+      <NewYearTheme>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         <ChatBot />
         <WhatsAppFloat />
         <VisitorTracker />
         <SectionEngagementTracker />
-      </ChristmasTheme>
+      </NewYearTheme>
     </QueryClientProvider>
   );
 }

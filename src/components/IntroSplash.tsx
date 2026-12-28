@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CalendarCheck } from "lucide-react";
-import { ChristmasLogo } from "@/components/festival/ChristmasLogo";
+import { NewYearLogo } from "@/components/festival/NewYearLogo";
 
 export function IntroSplash() {
   const [show, setShow] = useState(true);
@@ -45,7 +45,7 @@ export function IntroSplash() {
       }`}
       style={{
         background:
-          "radial-gradient(circle at 50% 50%, oklch(0.28 0.08 245) 0%, oklch(0.12 0.04 250) 70%)",
+          "radial-gradient(circle at 50% 50%, #5b217b 0%, #21102f 70%)",
       }}
     >
       {/* glow orbs */}
@@ -63,7 +63,7 @@ export function IntroSplash() {
       <div className="relative text-center px-6 flex flex-col items-center">
         <div className="splash-logo-wrap">
           <div className="splash-logo-glow" />
-          <ChristmasLogo className="splash-logo relative" />
+          <NewYearLogo className="splash-logo relative" />
         </div>
         <div className="splash-underline mx-auto mt-6" />
         <p className="splash-tag mt-5 text-xs md:text-sm tracking-[0.4em] uppercase text-white/70">
@@ -75,8 +75,8 @@ export function IntroSplash() {
           onClick={handleBookSlot}
           className="splash-btn group mt-8 inline-flex items-center gap-2.5 rounded-full px-7 py-3 text-sm md:text-base font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
           style={{
-            background: "linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%)",
-            boxShadow: "0 8px 32px rgba(59,130,246,0.35), 0 0 0 1px rgba(255,255,255,0.15) inset",
+            background: "linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #d8b4fe 100%)",
+            boxShadow: "0 8px 32px rgba(124,58,237,0.42), 0 0 0 1px rgba(255,255,255,0.15) inset",
           }}
         >
           <CalendarCheck className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
@@ -101,19 +101,19 @@ export function IntroSplash() {
         .splash-logo {
           width: clamp(220px, 50vw, 460px);
           height: auto;
-          filter: drop-shadow(0 0 30px rgba(116,192,252,0.6)) drop-shadow(0 0 60px rgba(116,192,252,0.3));
+          filter: drop-shadow(0 0 30px rgba(216,180,254,0.6)) drop-shadow(0 0 60px rgba(216,180,254,0.3));
           animation: splashLogoFloat 4s ease-in-out infinite 1s;
         }
         .splash-logo-glow {
           position: absolute;
           inset: 10%;
-          background: radial-gradient(circle, rgba(116,192,252,0.4) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(216,180,254,0.4) 0%, transparent 70%);
           filter: blur(40px);
           animation: splashGlowPulse 2.4s ease-in-out infinite;
         }
         .splash-underline {
           height: 3px; width: 0;
-          background: linear-gradient(90deg, transparent, #74c0fc, transparent);
+          background: linear-gradient(90deg, transparent, #d8b4fe, transparent);
           border-radius: 9999px;
           animation: splashLine 1s ease-out 0.9s forwards;
         }
@@ -136,7 +136,7 @@ export function IntroSplash() {
         .splash-ring {
           position: absolute;
           left: 50%; top: 50%;
-          border: 1px solid rgba(116,192,252,0.25);
+          border: 1px solid rgba(216,180,254,0.25);
           border-radius: 50%;
           transform: translate(-50%, -50%);
           pointer-events: none;

@@ -1,25 +1,25 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Gift, PartyPopper, X } from "lucide-react";
-import { SantaArrival } from "./SantaArrival";
+import { NewYearArrival } from "./NewYearArrival";
 import { GiftMatch, GoldenWordPuzzle, SnowflakeSprint, StudyQuiz } from "./GiftGames";
 import {
-  CHRISTMAS_GIFTS,
+  NEW_YEAR_GIFTS,
   ELIGIBLE_DESTINATIONS,
   loadWonRewards,
   saveWonReward,
   type GiftDefinition,
 } from "./rewards";
 
-const INTRO_KEY = "mc_christmas_gifts_seen";
+const INTRO_KEY = "mc_new_year_gifts_seen";
 type Stage = "arrival" | "gifts" | "unwrap" | "game" | "reward";
 
 function GiftBox({ number, opened = false }: { number: number; opened?: boolean }) {
   return (
-    <span className={`christmas-gift-box ${opened ? "christmas-gift-box-open" : ""}`} aria-hidden="true">
-      <span className="christmas-gift-lid" />
-      <span className="christmas-gift-ribbon" />
-      <span className="christmas-gift-base" />
-      <span className="christmas-gift-number">{number}</span>
+    <span className={`new-year-gift-box ${opened ? "new-year-gift-box-open" : ""}`} aria-hidden="true">
+      <span className="new-year-gift-lid" />
+      <span className="new-year-gift-ribbon" />
+      <span className="new-year-gift-base" />
+      <span className="new-year-gift-number">{number}</span>
     </span>
   );
 }
@@ -33,7 +33,7 @@ function Game({ gift, onWin }: { gift: GiftDefinition; onWin: () => void }) {
   }
 }
 
-export function ChristmasGiftExperience() {
+export function NewYearGiftExperience() {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("arrival");
   const [selected, setSelected] = useState<GiftDefinition | null>(null);
@@ -80,7 +80,7 @@ export function ChristmasGiftExperience() {
         onClick={reopen}
         className="fixed bottom-24 left-5 z-40 inline-flex items-center gap-2 rounded-full border border-primary-glow/60 bg-gradient-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-glow transition-transform hover:scale-105 md:bottom-24 md:left-6"
       >
-        <Gift className="h-4 w-4" /> Christmas Gifts{bestReward > 0 ? ` · ${bestReward}% won` : ""}
+        <Gift className="h-4 w-4" /> New Year Gifts{bestReward > 0 ? ` · ${bestReward}% won` : ""}
       </button>
     );
   }
@@ -90,29 +90,29 @@ export function ChristmasGiftExperience() {
       className="fixed inset-0 z-[10000] overflow-y-auto bg-gradient-primary"
       role="dialog"
       aria-modal="true"
-      aria-label="Santa's Christmas gift games"
+      aria-label="New Year gift games"
     >
-      <div className="christmas-gift-stars" aria-hidden="true" />
+      <div className="new-year-gift-stars" aria-hidden="true" />
       <button
         type="button"
         onClick={close}
-        aria-label="Close Christmas gifts"
+        aria-label="Close New Year gifts"
         className="fixed right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-card/90 text-primary shadow-card md:right-7 md:top-7"
       >
         <X className="h-5 w-5" />
       </button>
 
-      {stage === "arrival" && <SantaArrival onContinue={() => setStage("gifts")} />}
+      {stage === "arrival" && <NewYearArrival onContinue={() => setStage("gifts")} />}
 
       {stage !== "arrival" && (
         <div className="relative z-10 mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center px-4 py-16 md:px-8">
           {stage === "gifts" && (
             <div className="w-full text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.24em] text-primary-foreground/70">Santa's gift station</p>
+              <p className="text-sm font-bold uppercase tracking-[0.24em] text-primary-foreground/70">New Year gift station</p>
               <h1 className="mt-3 text-4xl font-extrabold text-primary-foreground md:text-5xl">Choose a gift to unwrap</h1>
               <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">Each box hides a different game. Finish the game to win its discount.</p>
               <div className="mt-9 grid grid-cols-2 gap-4 md:grid-cols-4">
-                {CHRISTMAS_GIFTS.map((gift) => {
+                {NEW_YEAR_GIFTS.map((gift) => {
                   const won = wonRewards.includes(gift.percent);
                   return (
                     <button
@@ -142,7 +142,7 @@ export function ChristmasGiftExperience() {
               <p className="text-sm font-bold uppercase tracking-wider text-primary">Gift {selected.giftNumber} is unwrapped!</p>
               <div className="my-6 flex justify-center"><GiftBox number={selected.giftNumber} opened /></div>
               <h1 className="text-3xl font-extrabold text-foreground">{selected.gameTitle}</h1>
-              <p className="mt-3 text-muted-foreground">Play this game to reveal your Christmas discount.</p>
+              <p className="mt-3 text-muted-foreground">Play this game to reveal your New Year discount.</p>
               <button
                 type="button"
                 onClick={() => setStage("game")}
@@ -174,11 +174,11 @@ export function ChristmasGiftExperience() {
               <h1 className="mt-2 text-5xl font-extrabold text-gradient">You won {selected.percent}% OFF</h1>
               <p className="mt-4 text-muted-foreground">Your reward applies to eligible counselling services for {ELIGIBLE_DESTINATIONS}.</p>
               <div className="mt-5 rounded-2xl border-2 border-dashed border-primary bg-primary-soft p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Your Christmas code</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Your New Year code</p>
                 <p className="mt-1 text-3xl font-extrabold tracking-wider text-primary">{selected.code}</p>
               </div>
               <a
-                href={`https://wa.me/919870003748?text=${encodeURIComponent(`Hi Mission Career! I won ${selected.percent}% OFF in your Christmas gift game. My code is ${selected.code}. Please tell me how to claim it for counselling.`)}`}
+                href={`https://wa.me/919870003748?text=${encodeURIComponent(`Hi Mission Career! I won ${selected.percent}% OFF in your New Year gift game. My code is ${selected.code}. Please tell me how to claim it for counselling.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3.5 font-bold text-primary-foreground shadow-soft"
