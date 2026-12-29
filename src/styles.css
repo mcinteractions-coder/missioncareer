@@ -843,8 +843,18 @@
 }
 
 .theme-new-year footer {
+  --background: var(--new-year-ivory);
   background: linear-gradient(135deg, #21102f, #40175a);
   border-top: 4px solid var(--new-year-gold);
+}
+
+.theme-new-year footer .bg-primary,
+.theme-new-year footer [class*="hover:bg-primary"]:hover {
+  color: var(--new-year-deep);
+}
+
+.new-year-welcome {
+  background-image: radial-gradient(ellipse at top, color-mix(in oklab, var(--new-year-purple) 38%, transparent), transparent 75%);
 }
 
 .theme-new-year [data-new-year-logo] {

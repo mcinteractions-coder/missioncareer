@@ -14,6 +14,7 @@ export function Footer() {
             <p className="mt-4 text-sm text-background/70 leading-relaxed">
               Helping students achieve their dream of studying abroad with expert counseling and complete admission support.
             </p>
+            <p className="mt-3 text-sm font-semibold text-primary-glow">Cheers to new beginnings and a world of possibilities in 2027!</p>
             <div className="mt-6 flex gap-3">
               {[
                 { Icon: Facebook, label: "Share on Facebook", href: "https://www.facebook.com/sharer/sharer.php?u=https://www.missioncareer.net" },

@@ -67,7 +67,7 @@ export function IntroSplash() {
         </div>
         <div className="splash-underline mx-auto mt-6" />
         <p className="splash-tag mt-5 text-xs md:text-sm tracking-[0.4em] uppercase text-white/70">
-          Study Abroad. Simplified.
+          Happy New Year · New dreams for 2027
         </p>
 
         {/* Book Your Slot Button */}

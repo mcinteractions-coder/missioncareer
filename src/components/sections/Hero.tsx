@@ -51,6 +51,24 @@ export function Hero() {
       </div>
 
       <div className="container mx-auto px-4 md:px-8 relative z-10">
+        <div className="new-year-welcome mx-auto mb-8 max-w-5xl rounded-3xl border border-primary-glow/40 bg-card/70 px-5 py-8 text-center shadow-card md:mb-10 md:px-10 md:py-10">
+          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-primary-glow md:text-sm">
+            <Sparkles className="h-4 w-4" aria-hidden="true" /> Hello, 2027
+          </p>
+          <h2 className="mt-3 text-4xl font-extrabold leading-tight text-foreground md:text-6xl">Happy New Year!</h2>
+          <p className="mt-3 text-xl font-semibold text-gradient md:text-3xl">New year. New dreams. Your global future.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            Make 2027 the year you take your next step towards studying abroad. From choosing a country to planning your applications, Mission Career is here to guide you.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {["Dream bigger", "Explore the world", "Plan your next chapter"].map((wish) => (
+              <span key={wish} className="rounded-full border border-primary-glow/30 bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground md:text-sm">{wish}</span>
+            ))}
+          </div>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Open <strong className="text-primary-glow">New Year Gifts</strong> to play and win 5%, 10%, 15% or 100% off eligible counselling for the USA, UK, Canada, Australia, Ireland and New Zealand.
+          </p>
+        </div>
         {/* Contained video showcase — matches the screenshot */}
         <div className="mx-auto max-w-5xl mb-8 md:mb-10">
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/5">
