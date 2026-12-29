@@ -44,7 +44,7 @@ function TeamCard({ img, initial, name, role }: { img?: string; initial?: string
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-16 md:pt-24 pb-12 md:pb-20">
+    <section id="home" className="relative overflow-hidden pt-10 md:pt-16 pb-12 md:pb-20">
       {/* subtle background glow */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-primary/5 blur-3xl" />
