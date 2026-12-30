@@ -170,8 +170,8 @@ function CountryPage() {
           <section>
             <SectionTitle icon={Award} kicker="Funding" title="Scholarships for Indian students" />
             <div className="grid sm:grid-cols-3 gap-4">
-              {g.scholarships.map((s) => (
-                <div key={s.name} className={`${card} relative overflow-hidden`}>
+              {g.scholarships.map((s, index) => (
+                <div key={`${s.name}-${index}`} className={`${card} relative overflow-hidden`}>
                   <div className="absolute -top-8 -right-8 h-24 w-24 rounded-full bg-primary/10" />
                   <Award className="relative h-7 w-7 text-primary" />
                   <p className="relative mt-3 font-bold text-foreground">{s.name}</p>

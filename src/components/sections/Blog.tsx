@@ -1,23 +1,51 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Newspaper } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { fetchPostImage, fetchPostPreviews, type Post } from "@/lib/content-store";
 import { blogImageSrcSet } from "@/data/blog-images";
 import { seoBySlugOrId, slugForPost } from "@/data/blog-seo";
 
+// Some stored blog photos are several megabytes. Request them one at a time,
+// only as cards approach the screen, so the database does not time out.
+let imageQueue: Promise<void> = Promise.resolve();
+function loadPostImage(id: string): Promise<string | null> {
+  const request = imageQueue.then(() => fetchPostImage(id));
+  imageQueue = request.then(() => undefined, () => undefined);
+  return request;
+}
+
 function BlogCard({ post: p }: { post: Post }) {
   const [image, setImage] = useState<string | null>(null);
+  const [nearScreen, setNearScreen] = useState(false);
+  const cardRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
+    const card = cardRef.current;
+    if (!card || typeof IntersectionObserver === "undefined") {
+      setNearScreen(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setNearScreen(true);
+      observer.disconnect();
+    }, { rootMargin: "300px 0px" });
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!nearScreen) return;
     let mounted = true;
-    fetchPostImage(p.id).then((src) => {
+    loadPostImage(p.id).then((src) => {
       if (mounted) setImage(src);
     });
     return () => { mounted = false; };
-  }, [p.id]);
+  }, [nearScreen, p.id]);
 
   return (
     <Link
+      ref={cardRef}
       to="/blog/$id"
       params={{ id: slugForPost(p.id) }}
       className="block bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-soft transition hover:-translate-y-1"

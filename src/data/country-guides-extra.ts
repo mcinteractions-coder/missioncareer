@@ -43,7 +43,7 @@ export const EXTRA_GUIDES: CountryGuide[] = ROWS.map(([slug, code, name, intro, 
     ],
     scholarships: [
       { name: sch, note: `Popular funding option for international students in ${plain}` },
-      { name: "University merit scholarships", note: "Partial tuition waivers based on your academic profile" },
+      ...(sch === "University merit scholarships" ? [] : [{ name: "University merit scholarships", note: "Partial tuition waivers based on your academic profile" }]),
       { name: "Mission Career scholarship guidance", note: "We shortlist scholarships that match your profile" },
     ],
     faqs: [

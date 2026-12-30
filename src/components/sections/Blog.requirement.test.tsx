@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { Blog } from "./Blog";
@@ -44,5 +44,42 @@ describe("Published blog posts appear on the homepage", () => {
     const articleLink = screen.getByRole("link", { name: /University of Exeter Scholarship 2027\/28/ });
     expect(articleLink.getAttribute("href")).toBe("/blog/post-exeter");
     expect(screen.queryByText("New blog posts coming soon")).toBeNull();
+  });
+});
+
+describe("Blog photos load without overwhelming the website", () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("A visitor's blog photos are requested one at a time as cards approach the screen", async () => {
+    const callbacks: Array<IntersectionObserverCallback> = [];
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) { callbacks.push(callback); }
+      observe() {}
+      disconnect() {}
+    });
+    let finishFirst: (src: string) => void = () => {};
+    content.fetchPostPreviews.mockResolvedValue([
+      publishedPost,
+      { ...publishedPost, id: "post-ireland", title: "Study in Ireland 2027" },
+    ]);
+    content.fetchPostImage
+      .mockImplementationOnce(() => new Promise<string>((resolve) => { finishFirst = resolve; }))
+      .mockResolvedValueOnce("/ireland.webp");
+
+    render(<Blog />);
+    expect(await screen.findByText("Study in Ireland 2027")).toBeTruthy();
+    expect(content.fetchPostImage).not.toHaveBeenCalled();
+
+    await act(async () => {
+      callbacks.forEach((callback) => callback([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver));
+    });
+    expect(content.fetchPostImage).toHaveBeenCalledTimes(1);
+
+    await act(async () => { finishFirst("/exeter.webp"); });
+    await waitFor(() => expect(content.fetchPostImage).toHaveBeenCalledTimes(2));
   });
 });
