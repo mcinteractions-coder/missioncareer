@@ -50,7 +50,9 @@ function BlogCard({ post: p }: { post: Post }) {
       params={{ id: slugForPost(p.id) }}
       className="block bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-soft transition hover:-translate-y-1"
     >
-      {image && <img src={image} srcSet={blogImageSrcSet(p.id)} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" loading="lazy" decoding="async" alt={seoBySlugOrId(p.id)?.imageAlt ?? p.title} title={seoBySlugOrId(p.id)?.imageTitle} className="w-full h-40 md:h-48 object-cover" />}
+      <div className="h-40 md:h-48 bg-muted/20 overflow-hidden">
+        {image && <img src={image} srcSet={blogImageSrcSet(p.id)} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" loading="lazy" decoding="async" alt={seoBySlugOrId(p.id)?.imageAlt ?? p.title} title={seoBySlugOrId(p.id)?.imageTitle} className="w-full h-full object-cover" />}
+      </div>
       <div className="p-5 md:p-6">
         <p className="text-xs text-primary font-semibold mb-2">{new Date(p.created_at).toLocaleDateString()}</p>
         <p className="font-bold text-base md:text-lg text-foreground line-clamp-2">{p.title}</p>

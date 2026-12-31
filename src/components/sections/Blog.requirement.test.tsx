@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { Blog } from "./Blog";
 
 const content = vi.hoisted(() => ({
@@ -12,8 +12,8 @@ const content = vi.hoisted(() => ({
 
 vi.mock("@/lib/content-store", () => content);
 vi.mock("@tanstack/react-router", () => ({
-  Link: ({ children, params, className }: { children: ReactNode; params: { id: string }; className?: string }) => (
-    <a href={`/blog/${params.id}`} className={className}>{children}</a>
+  Link: ({ children, params, className, ref }: { children: ReactNode; params: { id: string }; className?: string; ref?: Ref<HTMLAnchorElement> }) => (
+    <a ref={ref} href={`/blog/${params.id}`} className={className}>{children}</a>
   ),
 }));
 
@@ -44,6 +44,7 @@ describe("Published blog posts appear on the homepage", () => {
     const articleLink = screen.getByRole("link", { name: /University of Exeter Scholarship 2027\/28/ });
     expect(articleLink.getAttribute("href")).toBe("/blog/post-exeter");
     expect(screen.queryByText("New blog posts coming soon")).toBeNull();
+    expect(await screen.findByRole("img", { name: publishedPost.title })).toBeTruthy();
   });
 });
 

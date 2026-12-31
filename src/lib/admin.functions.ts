@@ -23,13 +23,20 @@ export const adminListPosts = createServerFn({ method: "POST" })
       .select(POST_PREVIEW_COLUMNS).eq("kind", data.kind)
       .order("sort_order", { ascending: true }).order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
-    return Promise.all((rows ?? []).map(async (row) => {
+    const posts = [];
+    // Stored photos can be several megabytes. Keep requests sequential here
+    // as on the public blog, without changing access to unpublished posts.
+    for (const row of rows ?? []) {
       const optimised = data.kind === "blog" ? BLOG_IMAGE_VARIANTS[row.id] : undefined;
-      if (optimised) return { ...row, image: optimised.large };
+      if (optimised) {
+        posts.push({ ...row, image: optimised.large });
+        continue;
+      }
       const { data: photo, error: imageError } = await supabaseAdmin.from("posts").select("image").eq("id", row.id).maybeSingle();
       if (imageError) throw new Error(imageError.message);
-      return { ...row, image: photo?.image ?? null };
-    }));
+      posts.push({ ...row, image: photo?.image ?? null });
+    }
+    return posts;
   });
 
 export const adminAddPost = createServerFn({ method: "POST" })

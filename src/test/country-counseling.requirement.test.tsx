@@ -79,6 +79,10 @@ describe("Public counseling buttons open the contact form", () => {
 describe("Country guides list each scholarship once", () => {
   it("A visitor to the UAE guide sees University merit scholarships only once", () => {
     const guide = COUNTRY_GUIDES.find((item) => item.slug === "uae");
-    expect(guide?.scholarships.filter((item) => item.name === "University merit scholarships")).toHaveLength(1);
+    expect(guide).toBeDefined();
+    state.guide = guide;
+    const Page = (Route as unknown as { options: { component: () => ReactNode } }).options.component;
+    render(<Page />);
+    expect(screen.getAllByText("University merit scholarships", { exact: true })).toHaveLength(1);
   });
 });

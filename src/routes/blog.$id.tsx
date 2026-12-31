@@ -88,7 +88,7 @@ function BlogPostPage() {
   return (
     <main className="bg-background">
       <Navbar />
-      <article className="container mx-auto px-4 md:px-8 py-12 md:py-20 max-w-3xl">
+      <article className="container mx-auto px-4 md:px-8 pt-24 pb-12 md:pt-28 md:pb-20 max-w-3xl">
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-6">
           <ArrowLeft className="h-4 w-4" /> Back to blog
         </Link>
