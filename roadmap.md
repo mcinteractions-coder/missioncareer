@@ -1,5 +1,5 @@
 # Tasks
-- [ ] Complete verification of deferred blog photos and article covers on desktop/phone, confirm the UAE scholarship fix on screen, and save the final checks.
+- [x] Verify deferred homepage blog photos and article covers on desktop/phone, article back-link clearance, UAE scholarship uniqueness and country comparison controls; fix the blog requirement's scrolling simulation and rejected photo handling (93 tests pass).
 - [x] Apply available dependency security fixes and verify tests, maps and calculators; production dependency scan reports no known vulnerabilities.
 - [x] Investigate country comparison removal and add regression coverage; desktop and phone removal/add/replacement and map selection verified after controls load.
 - [x] Finish the purple New Year theme and celebratory homepage text; verify both modes on desktop/phone, shared comparison styling and gift rewards (89 tests pass); Christmas decorations removed and Admin unchanged.

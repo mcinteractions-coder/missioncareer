@@ -27,6 +27,13 @@ const publishedPost = {
 
 describe("Published blog posts appear on the homepage", () => {
   beforeEach(() => {
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(private callback: IntersectionObserverCallback) {}
+      observe(target: Element) {
+        this.callback([{ target, isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+      }
+      disconnect() {}
+    });
     content.fetchPosts.mockResolvedValue([]);
     content.fetchPostPreviews.mockResolvedValue([publishedPost]);
     content.fetchPostImage.mockResolvedValue("data:image/jpeg;base64,thumbnail");
@@ -35,6 +42,7 @@ describe("Published blog posts appear on the homepage", () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it("A visitor sees a published scholarship post and its article link", async () => {
@@ -82,5 +90,21 @@ describe("Blog photos load without overwhelming the website", () => {
 
     await act(async () => { finishFirst("/exeter.webp"); });
     await waitFor(() => expect(content.fetchPostImage).toHaveBeenCalledTimes(2));
+  });
+
+  it("A visitor can read both posts and see the next photo when one photo request fails", async () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    content.fetchPostPreviews.mockResolvedValue([
+      publishedPost,
+      { ...publishedPost, id: "post-ireland", title: "Study in Ireland 2027" },
+    ]);
+    content.fetchPostImage
+      .mockRejectedValueOnce(new Error("Photo service unavailable"))
+      .mockResolvedValueOnce("/ireland.webp");
+
+    render(<Blog />);
+    expect(await screen.findByRole("img", { name: "Study in Ireland 2027" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /University of Exeter Scholarship 2027\/28/ }).getAttribute("href")).toBe("/blog/post-exeter");
+    expect(content.fetchPostImage).toHaveBeenCalledTimes(2);
   });
 });

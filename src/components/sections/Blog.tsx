@@ -39,6 +39,9 @@ function BlogCard({ post: p }: { post: Post }) {
     let mounted = true;
     loadPostImage(p.id).then((src) => {
       if (mounted) setImage(src);
+    }).catch(() => {
+      // Keep the article readable and allow the queue to continue after a failed photo.
+      if (mounted) setImage(null);
     });
     return () => { mounted = false; };
   }, [nearScreen, p.id]);
@@ -50,8 +53,8 @@ function BlogCard({ post: p }: { post: Post }) {
       params={{ id: slugForPost(p.id) }}
       className="block bg-card rounded-2xl shadow-card overflow-hidden hover:shadow-soft transition hover:-translate-y-1"
     >
-      <div className="h-40 md:h-48 bg-muted/20 overflow-hidden">
-        {image && <img src={image} srcSet={blogImageSrcSet(p.id)} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" loading="lazy" decoding="async" alt={seoBySlugOrId(p.id)?.imageAlt ?? p.title} title={seoBySlugOrId(p.id)?.imageTitle} className="w-full h-full object-cover" />}
+      <div className="h-40 md:h-48 bg-muted/20 overflow-hidden flex items-center justify-center">
+        {image ? <img src={image} srcSet={blogImageSrcSet(p.id)} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" loading="lazy" decoding="async" alt={seoBySlugOrId(p.id)?.imageAlt ?? p.title} title={seoBySlugOrId(p.id)?.imageTitle} className="w-full h-full object-cover" /> : <Newspaper aria-hidden="true" className="h-12 w-12 text-muted-foreground/40" />}
       </div>
       <div className="p-5 md:p-6">
         <p className="text-xs text-primary font-semibold mb-2">{new Date(p.created_at).toLocaleDateString()}</p>
